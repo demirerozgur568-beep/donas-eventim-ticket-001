@@ -40,7 +40,7 @@ export default function AdminSettings() {
 
   // PIX
   const [pixKey, setPixKey] = useState("");
-  const [merchantName, setMerchantName] = useState("EVENTINHO BRASIL");
+  const [merchantName, setMerchantName] = useState("EVENTIM BRASIL");
   const [merchantCity, setMerchantCity] = useState("SAO PAULO");
   const [pixMsg, setPixMsg] = useState("");
 
@@ -69,7 +69,7 @@ export default function AdminSettings() {
     ])
       .then(([p, t]) => {
         setPixKey(p.pix_key || "");
-        setMerchantName(p.merchant_name || "EVENTINHO BRASIL");
+        setMerchantName(p.merchant_name || "EVENTIM BRASIL");
         setMerchantCity(p.merchant_city || "SAO PAULO");
         setBotToken(t.bot_token || "");
         setChatId(t.chat_id || "");
@@ -82,7 +82,7 @@ export default function AdminSettings() {
     setPixMsg("");
     await axios.post(
       `${API}/admin/payment`,
-      { pix_key: pixKey.trim(), merchant_name: merchantName.trim() || "EVENTINHO BRASIL", merchant_city: merchantCity.trim() || "SAO PAULO" },
+      { pix_key: pixKey.trim(), merchant_name: merchantName.trim() || "EVENTIM BRASIL", merchant_city: merchantCity.trim() || "SAO PAULO" },
       { headers: adminHeaders(token) }
     );
     setPixMsg("Chave PIX salva com sucesso.");

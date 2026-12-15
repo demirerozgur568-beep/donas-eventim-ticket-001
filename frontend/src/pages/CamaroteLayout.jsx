@@ -263,7 +263,7 @@ export default function CamaroteLayout({
       `}</style>
       {/* Header */}
       <header style={{ background: "#202867", color: "#fff", padding: "14px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", position: "relative" }}>
-        <a href="/" style={{ color: "#fff", fontSize: 22, fontWeight: 800, fontStyle: "italic", textDecoration: "none" }} data-testid={`${slug}-home-link`}>eventinho</a>
+        <a href="/" style={{ color: "#fff", fontSize: 22, fontWeight: 800, fontStyle: "italic", textDecoration: "none" }} data-testid={`${slug}-home-link`}>eventim</a>
         <nav className="cl-header-nav">
           <a href="#" onClick={(e) => e.preventDefault()} style={{ color: "#fff", textDecoration: "none" }}>Suporte ao Fã</a>
           <a href="#" onClick={(e) => e.preventDefault()} style={{ color: "#fff", textDecoration: "none" }}>Entrar / Cadastre-se</a>

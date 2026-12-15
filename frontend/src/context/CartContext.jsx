@@ -16,12 +16,8 @@ const FUNNEL_KEYS = [
 /**
  * Shared, cross-page shopping cart.
  *
- * A buyer can pick tickets on /camarote/allegria, then go back to the Home
- * page and pick more tickets on /camarote/lounge-carioca — both sets of
- * tickets must end up in the SAME cart/checkout instead of one overwriting
- * the other. Items are partitioned by `venueSlug`: writing a camarote's
- * selection only replaces that camarote's own items, every other camarote's
- * items are left untouched.
+ * Items are partitioned by `venueSlug`: writing one event's selection only
+ * replaces that event's own items, any other event's items are untouched.
  *
  * Persisted to localStorage under "dr_cart" (same key the static checkout
  * funnel pages — checkout.html, dados.html, pix.html, etc. — already read).
@@ -61,11 +57,11 @@ export function CartProvider({ children }) {
 
   // A backend order is only created once the buyer reaches "Confirme a
   // reserva" on /pagamento-final — from then on that purchase is locked in.
-  // If they come back to Home or a camarote page afterwards (to browse or
-  // buy again), start a clean cart instead of silently folding the old
+  // If they come back to the event page afterwards (to browse or buy
+  // again), start a clean cart instead of silently folding the old
   // tickets into the next purchase.
   useEffect(() => {
-    const isBrowsingPage = location.pathname === "/event/rio-carnaval" || location.pathname.startsWith("/camarote/") || location.pathname.startsWith("/ingresso/") || location.pathname.startsWith("/event/the-town-card/") || location.pathname.startsWith("/event/alanis-morissette");
+    const isBrowsingPage = location.pathname.startsWith("/event/alanis-morissette");
     if (!isBrowsingPage) return;
     let hasFinishedOrder = false;
     try {
@@ -93,7 +89,7 @@ export function CartProvider({ children }) {
     [items]
   );
 
-  // Replaces only this venue's items; every other camarote's items stay put.
+  // Replaces only this venue's items; every other event's items stay put.
   const setVenueItems = useCallback((venueSlug, venueItems) => {
     setItems((prev) => [...prev.filter((it) => it.venueSlug !== venueSlug), ...venueItems]);
   }, []);
@@ -101,7 +97,7 @@ export function CartProvider({ children }) {
   const clearCart = useCallback(() => setItems([]), []);
 
   // Let the global cart-bar "mini cart" adjust an individual line without
-  // needing to be on that camarote's own page.
+  // needing to be on that event's own page.
   const setTicketQty = useCallback((venueSlug, ticketId, qty) => {
     setItems((prev) => {
       if (qty <= 0) {

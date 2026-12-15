@@ -1,4 +1,4 @@
-/* DR Auth Modal — Login + Cadastro overlay (Eventinho style) */
+/* DR Auth Modal — Login + Cadastro overlay (Eventim style) */
 (function(){
   if (window.__drAuthLoaded) return; window.__drAuthLoaded = true;
 
@@ -841,7 +841,7 @@
       '<input type="hidden" id="drSignDocType" value="CPF"/>'+
       '<div class="row"><div><label>Data de nascimento</label><input id="drSignDob" placeholder="DD/MM/AAAA"/></div><div><label>Gênero</label><select id="drSignGender"><option>Selecionar</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não dizer</option></select></div></div>'+
       '<div class="captcha"><div class="left"><span class="check">✓</span><span>Sucesso!</span></div><span style="opacity:.6;font-size:12px">CLOUDFLARE</span></div>'+
-      '<label class="optin"><input type="checkbox" id="drSignOptin"/><span>Deixe-nos mantê-lo informado sobre o que está por vir – incluindo pré-vendas e ofertas exclusivas – por meios eletrônicos (por exemplo, e-mail, ferramentas de mensageria, redes sociais, etc.). Você sempre pode alterar a forma como entramos em contato com você por meio da sua conta Eventinho.</span></label>'+
+      '<label class="optin"><input type="checkbox" id="drSignOptin"/><span>Deixe-nos mantê-lo informado sobre o que está por vir – incluindo pré-vendas e ofertas exclusivas – por meios eletrônicos (por exemplo, e-mail, ferramentas de mensageria, redes sociais, etc.). Você sempre pode alterar a forma como entramos em contato com você por meio da sua conta Eventim.</span></label>'+
       '<button class="submit" id="drSignSubmit" data-testid="signup-submit">Cadastre-se</button>'+
     '</div>'+
   '</div>';

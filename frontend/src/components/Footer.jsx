@@ -16,7 +16,7 @@ const BlogBadge = () => (
     className="flex flex-col items-center justify-center leading-none select-none"
     aria-hidden="true"
   >
-    <span className="text-[7px] tracking-wider opacity-90">eventinho</span>
+    <span className="text-[7px] tracking-wider opacity-90">eventim</span>
     <span className="text-[12px] font-semibold tracking-wide">BLOG</span>
   </span>
 );
@@ -36,8 +36,8 @@ const COL_TERMOS = [
 ];
 
 const COL_SOBRE = [
-  { label: "Eventinho Brasil", href: "#tm-br" },
-  { label: "Eventinho Internacional", href: "#tm-intl" },
+  { label: "Eventim Brasil", href: "#tm-br" },
+  { label: "Eventim Internacional", href: "#tm-intl" },
   { label: "Trabalhe com a gente", href: "#jobs" },
 ];
 
@@ -53,16 +53,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-20">
           <FooterColumn title="Acesso Rápido" items={COL_ACESSO} />
           <FooterColumn title="Termos e Políticas" items={COL_TERMOS} />
-          <FooterColumn title="Sobre o Eventinho" items={COL_SOBRE} />
+          <FooterColumn title="Sobre o Eventim" items={COL_SOBRE} />
         </div>
 
         {/* Logo */}
         <div className="mt-16 mb-10">
           <img
-            src="/brand/eventinho-logo.svg"
-            alt="eventinho"
-            className="h-8 w-auto select-none"
-            style={{ filter: "brightness(0) invert(1)" }}
+            src="/brand/eventim-logo.png"
+            alt="eventim"
+            className="h-9 w-auto select-none"
             draggable={false}
           />
         </div>
@@ -96,9 +95,9 @@ export default function Footer() {
               >
                 Preferências de cookies
               </button>
-              <span>© {new Date().getFullYear()} Eventinho.</span>
+              <span>© {new Date().getFullYear()} Eventim.</span>
             </div>
-            <div>EVENTINHO BRASIL LTDA - CNPJ 42.789.521/0001-10</div>
+            <div>EVENTIM BRASIL LTDA - CNPJ 42.789.521/0001-10</div>
             <div className="mt-3">
               R. Bacaetava, nº 401, 7º andar, Vila Gertrudes, São Paulo/SP, CEP 04705-010
             </div>

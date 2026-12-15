@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 /**
  * Full-page loading overlay shown on iframe pages until the embedded
- * HTML finishes loading. Style mirrors the Eventinho "Aguarde um momento"
+ * HTML finishes loading. Style mirrors the Eventim "Aguarde um momento"
  * loader (white card, blue circular spinner, subtitle).
  */
 export function PageLoader({ subtitle, solid = false }) {

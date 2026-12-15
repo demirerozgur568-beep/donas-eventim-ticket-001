@@ -18,15 +18,12 @@ const cartSignature = (list) =>
 
 /**
  * Site-wide cart summary bar. Rendered once at the App level (outside the
- * per-page components) so it survives navigation between the Home page and
- * every /camarote/* page — letting a buyer combine tickets from several
- * camarotes into the same purchase without the bar (and the selection)
- * disappearing when they go back to browse another one.
+ * per-page components) so it survives navigation across the ticket
+ * selection page.
  *
  * Only shows once at least one ticket has actually been picked, and can be
- * expanded (tap the summary) into a mini-cart listing every selected ticket
- * grouped by camarote, where quantities can be adjusted or removed without
- * leaving the current page.
+ * expanded (tap the summary) into a mini-cart listing every selected ticket,
+ * where quantities can be adjusted or removed without leaving the page.
  */
 export default function CartBar() {
   const { items, totalQty, totalValue, totalFees, setTicketQty, removeTicket } = useCart();
@@ -34,17 +31,14 @@ export default function CartBar() {
   const location = useLocation();
   const [expanded, setExpanded] = useState(false);
 
-  const isCamarotePage = location.pathname.startsWith("/camarote/") || location.pathname.startsWith("/ingresso/") || location.pathname.startsWith("/event/the-town-card") || location.pathname.startsWith("/event/alanis-morissette");
-  const isRioCarnaval = location.pathname === "/event/rio-carnaval";
-  const isTheTownHome = location.pathname === "/event/the-town-card";
   const isAlanisHome = location.pathname === "/event/alanis-morissette";
+  const isAlanisArea = location.pathname.startsWith("/event/alanis-morissette");
   // Only ever show once something has actually been picked — never as an
   // empty placeholder bar.
-  const visible =
-    (isCamarotePage || isRioCarnaval) && totalQty > 0;
-  const iframeTestId = isRioCarnaval ? "riocarnaval-iframe" : isTheTownHome ? "thetown-iframe" : isAlanisHome ? "alanis-iframe" : null;
+  const visible = isAlanisArea && totalQty > 0;
+  const iframeTestId = isAlanisHome ? "alanis-iframe" : null;
 
-  // The Rio Carnaval page is rendered inside an iframe (rio-carnaval.html) — tell them to make room at the
+  // The event page is rendered inside an iframe — tell them to make room at the
   // bottom so our fixed bar doesn't cover their last content.
   useEffect(() => {
     if (!iframeTestId) return;

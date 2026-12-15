@@ -689,7 +689,7 @@ EVENTS_SEED = [
                 "Check-in exclusivo e equipe dedicada de atendimento VIP no local",
             ],
             "notes": [
-                "As informações de local e horário do check-in dos Pacotes VIP serão enviadas por e-mail pela vipnation@eventinho.com.br. Caso não receba até 24h antes do show, entre em contato com info@vipnation.com.",
+                "As informações de local e horário do check-in dos Pacotes VIP serão enviadas por e-mail pela vipnation@eventim.com.br. Caso não receba até 24h antes do show, entre em contato com info@vipnation.com.",
                 "Os ingressos de Pacotes VIP não são transferíveis.",
                 "O benefício da meia-entrada é aplicado apenas sobre o valor do ingresso que dá acesso ao evento, conforme a legislação vigente — não se estende aos serviços adicionais que compõem os Pacotes VIP.",
             ],
@@ -1439,7 +1439,7 @@ async def seed_db():
 # ---------- Routes ----------
 @api_router.get("/")
 async def root():
-    return {"message": "Eventinho Clone API"}
+    return {"message": "Eventim Clone API"}
 
 
 @api_router.get("/events", response_model=List[Event])
@@ -1890,15 +1890,7 @@ class VisitPayload(BaseModel):
 # Every public page is tracked; this map only prettifies the label.
 VISIT_PAGE_LABELS = {
     "/": "Página inicial",
-    "/event/rio-carnaval": "Rio Carnaval 2027",
-    "/event/the-town-card": "The Town Card",
     "/event/alanis-morissette": "Alanis Morissette",
-    "/riocarnaval": "Rio Carnaval 2027 (início)",
-    "/rio-carnaval.html": "Rio Carnaval 2027 (início)",
-    "/ingresso/arquibancadas-pares": "Arquibancadas Lado Par",
-    "/ingresso/arquibancadas-impares": "Arquibancadas Lado Ímpar",
-    "/ingresso/cadeiras-individuais": "Cadeiras Individuais (Setor 12)",
-    "/ingresso/frisas": "Frisas",
     "/checkout": "Checkout",
     "/identificacao": "Identificação",
     "/dados": "Dados do comprador",
@@ -1918,11 +1910,6 @@ VISIT_PATH_CANONICAL = {
     "/": "/",
     "/index.html": "/",
     "/home.html": "/",
-    "/event/rio-carnaval": "/event/rio-carnaval",
-    "/riocarnaval": "/event/rio-carnaval",
-    "/rio-carnaval.html": "/event/rio-carnaval",
-    "/event/the-town-card": "/event/the-town-card",
-    "/the-town.html": "/event/the-town-card",
     "/event/alanis-morissette": "/event/alanis-morissette",
     "/alanis.html": "/event/alanis-morissette",
 }
@@ -1937,12 +1924,6 @@ VISIT_DEDUPE_MINUTES = 30
 def _visit_page_name(path: str, fallback: str = "") -> str:
     if path in VISIT_PAGE_LABELS:
         return VISIT_PAGE_LABELS[path]
-    if path.startswith("/camarote/"):
-        slug = path.rsplit("/", 1)[-1].replace("-", " ").strip()
-        return f"Camarote {slug.title()}"
-    if path.startswith("/ingresso/"):
-        slug = path.rsplit("/", 1)[-1].replace("-", " ").strip()
-        return slug.title()
     return (fallback or path).strip()[:120]
 
 
@@ -2946,21 +2927,10 @@ async def admin_patch_event(slug: str, payload: EventPatch, _: dict = Depends(re
 
 SITE_EVENTS_SEED = [
     {
-        "slug": "rio-carnaval", "title": "Rio Carnaval 2027 - Magia Sem Fim",
-        "date_label": "07, 08, 09 e 13 de Fevereiro de 2027", "location": "Rio de Janeiro/RJ",
-        "image": "/experiences/riocarnaval.jpg", "route": "/event/rio-carnaval", "status": "published", "order": 1,
-    },
-    {
-        "slug": "the-town-card", "title": "The Town Card",
-        "date_label": "04, 05, 06, 11 e 12 de Setembro de 2027", "location": "Autódromo de Interlagos · São Paulo/SP",
-        "image": "/the-town/banner-mobile.jpg",
-        "route": "/event/the-town-card", "status": "published", "order": 2,
-    },
-    {
         "slug": "alanis-morissette", "title": "ALANIS MORISSETTE",
         "date_label": "18 de Novembro de 2027", "location": "Nubank Parque · São Paulo/SP",
         "image": "/alanis/banner.jpg",
-        "route": "/event/alanis-morissette", "status": "published", "order": 3,
+        "route": "/event/alanis-morissette", "status": "published", "order": 1,
     },
 ]
 
@@ -2971,10 +2941,7 @@ async def ensure_site_events():
 
 
 def _order_event_slug(o: dict) -> str:
-    blob = f"{o.get('event_slug', '')} {o.get('event_title', '')}".lower()
-    if "alanis" in blob:
-        return "alanis-morissette"
-    return "the-town-card" if "the-town" in blob or "the town" in blob else "rio-carnaval"
+    return "alanis-morissette"
 
 
 @api_router.get("/admin/site-events")
@@ -3064,14 +3031,14 @@ async def admin_set_banner(payload: BannerPayload, _: dict = Depends(require_adm
 # ---------- Admin: Chave PIX ----------
 class PixKeyPayload(BaseModel):
     pix_key: str = ""
-    merchant_name: str = "EVENTINHO BRASIL"
+    merchant_name: str = "EVENTIM BRASIL"
     merchant_city: str = "SAO PAULO"
 
 
 @api_router.get("/admin/payment")
 async def admin_get_payment(_: dict = Depends(require_admin)):
     doc = await db.settings.find_one({"_id": "payment"}, {"_id": 0})
-    return doc or {"pix_key": "", "merchant_name": "EVENTINHO BRASIL", "merchant_city": "SAO PAULO"}
+    return doc or {"pix_key": "", "merchant_name": "EVENTIM BRASIL", "merchant_city": "SAO PAULO"}
 
 
 @api_router.post("/admin/payment")
@@ -3088,7 +3055,7 @@ async def admin_set_payment(payload: PixKeyPayload, _: dict = Depends(require_ad
 async def public_pix_key():
     doc = await db.settings.find_one({"_id": "payment"}, {"_id": 0})
     if not doc:
-        return {"pix_key": "", "merchant_name": "EVENTINHO BRASIL", "merchant_city": "SAO PAULO"}
+        return {"pix_key": "", "merchant_name": "EVENTIM BRASIL", "merchant_city": "SAO PAULO"}
     return doc
 
 
@@ -3164,7 +3131,7 @@ async def admin_test_telegram(_: dict = Depends(require_admin)):
     cfg = await db.settings.find_one({"_id": "telegram"}, {"_id": 0})
     if not cfg or not cfg.get("bot_token") or not cfg.get("chat_id"):
         raise HTTPException(status_code=400, detail="Configure bot_token e chat_id primeiro")
-    ok, err = await _tg_send(cfg["bot_token"], cfg["chat_id"], "✅ Conexão com o Telegram funcionando — Eventinho Painel")
+    ok, err = await _tg_send(cfg["bot_token"], cfg["chat_id"], "✅ Conexão com o Telegram funcionando — Eventim Painel")
     if not ok:
         raise HTTPException(status_code=400, detail=f"Falha no Telegram: {err}")
     return {"ok": True}
