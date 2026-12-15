@@ -319,3 +319,8 @@ Trazer o projeto do GitHub (`marcelocadima05-stack/donas-rock`) e manter o funil
 - Home: clique no card ALANIS leva à página. Backend: label de visita, canonical path, `site_events` seed e `_order_event_slug` para "alanis".
 - Assets em `/public/alanis/` (banner.jpg, mapa.jpg, itau.png). Testado: iteration_2.json (backend 10/10, frontend OK).
 - Pendente: valores exatos oficiais (usuário disse que fecham na venda geral); e-mail real e PIX não re-testados nesta etapa.
+
+## Re-importação (15/Dez/2026) — donas-ticket
+- Repo `demirerozgur568-beep/donas-ticket` trazido; `backend/.env` e `frontend/.env` recriados; deps instaladas (pip + yarn); seed de 32 eventos/8 venues.
+- E-mail: `EMERGENT_EMAIL_KEY` provisionada via `email_init` (chave temporária da Emergent, injetada no ambiente, não está no .env). Teste real: pedido criado -> 202 Accepted, `email_sent_id` preenchido.
+- Quando o usuário tiver chave própria: trocar a chave/provedor (Resend direto) em `email_service.py` ou via configurações do painel (provider=resend).
