@@ -1,5 +1,5 @@
 """
-Email service for Donas Rio Carnaval 2027 / Ticketmaster clone.
+Email service for Donas Rio Carnaval 2027 / Eventinho clone.
 
 Sends transactional emails through Emergent's managed email integration
 (no Resend account/API key needed on the app side). Called fire-and-forget
@@ -210,7 +210,7 @@ def _build_order_items_summary_html(order: Dict[str, Any]) -> str:
     for i, day in enumerate(order_days):
         margin_top = "0" if i == 0 else "14px"
         rows.append(
-            f'<div style="font-size:14px;font-weight:700;color:#026CDF;margin:{margin_top} 0 6px;">{html.escape(day)}</div>'
+            f'<div style="font-size:14px;font-weight:700;color:#202867;margin:{margin_top} 0 6px;">{html.escape(day)}</div>'
         )
         for it in by_day[day]:
             qty = int(it.get("qty") or 0)
@@ -301,7 +301,7 @@ def _build_html(order: Dict[str, Any]) -> str:
   <tr><td align="center">
     <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(10,71,225,0.08);">
       <!-- Header -->
-      <tr><td style="background:#026CDF;padding:28px 32px;color:#ffffff;">
+      <tr><td style="background:#202867;padding:28px 32px;color:#ffffff;">
         <div style="font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:700;letter-spacing:0.3px;">{BRAND_NAME}</div>
         <div style="font-size:14px;opacity:0.92;margin-top:4px;">Sua reserva foi registrada</div>
       </td></tr>
@@ -332,9 +332,9 @@ def _build_html(order: Dict[str, Any]) -> str:
       </td></tr>
 
       <tr><td style="padding:14px 32px 0;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:2px solid #026CDF;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:2px solid #202867;">
           <tr><td style="padding:14px 0 10px;">
-            <div style="font-size:17px;font-weight:700;color:#026CDF;">{event_title}</div>
+            <div style="font-size:17px;font-weight:700;color:#202867;">{event_title}</div>
             <div style="font-size:13px;color:#4b5a7a;margin-top:2px;">{event_subtitle}</div>
           </td></tr>
           <tr><td style="padding:0 0 14px;border-bottom:1px solid #e5e9f1;">
@@ -354,7 +354,7 @@ def _build_html(order: Dict[str, Any]) -> str:
           {insurance_row}
           <tr>
             <td style="padding:14px 0 6px;border-top:1px solid #e5e9f1;color:#1f2a44;font-size:16px;font-weight:700;">Total</td>
-            <td style="padding:14px 0 6px;border-top:1px solid #e5e9f1;color:#026CDF;font-size:18px;font-weight:700;text-align:right;">R$ {total}</td>
+            <td style="padding:14px 0 6px;border-top:1px solid #e5e9f1;color:#202867;font-size:18px;font-weight:700;text-align:right;">R$ {total}</td>
           </tr>
         </table>
       </td></tr>
@@ -468,7 +468,7 @@ def _build_reminder_html(order: Dict[str, Any], payment_url: str, auto: bool = F
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f6;padding:28px 0;">
 <tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(10,71,225,0.08);">
-<tr><td style="background:#024DDF;padding:26px 32px;text-align:center;">
+<tr><td style="background:#202867;padding:26px 32px;text-align:center;">
 <h1 style="margin:0;font-size:21px;color:#fff;font-weight:700;">Lembrete de pagamento</h1>
 <p style="margin:6px 0 0 0;color:#dbe7ff;font-size:13px;">{BRAND_NAME}</p>
 </td></tr>
@@ -481,9 +481,9 @@ Para garantir seus ingressos, finalize o pagamento o quanto antes &mdash; vagas 
 </td></tr>
 {auto_notice}
 <tr><td style="padding:14px 32px 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:2px solid #026CDF;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:2px solid #202867;">
 <tr><td style="padding:14px 0 10px;">
-<div style="font-size:16px;font-weight:700;color:#026CDF;">{event_line}</div>
+<div style="font-size:16px;font-weight:700;color:#202867;">{event_line}</div>
 </td></tr>
 <tr><td style="padding:0 0 12px;border-bottom:1px solid #e5e9f1;">
 {items_summary_html}
@@ -498,7 +498,7 @@ Para garantir seus ingressos, finalize o pagamento o quanto antes &mdash; vagas 
 {service_row}
 {insurance_row}
 <tr><td style="padding:12px 0 4px;border-top:1px solid #e5e9f1;color:#1f2a44;font-size:15px;font-weight:700;">Total</td>
-<td style="padding:12px 0 4px;border-top:1px solid #e5e9f1;color:#026CDF;font-size:17px;font-weight:700;text-align:right;">R$ {total}</td></tr>
+<td style="padding:12px 0 4px;border-top:1px solid #e5e9f1;color:#202867;font-size:17px;font-weight:700;text-align:right;">R$ {total}</td></tr>
 </table>
 </td></tr>
 
@@ -508,7 +508,7 @@ Clique no bot&atilde;o abaixo para abrir sua reserva e finalizar o pagamento em 
 </p>
 </td></tr>
 <tr><td style="padding:8px 32px 6px;text-align:center;">
-<a href="{payment_url}" style="display:inline-block;background:#024DDF;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 32px;border-radius:8px;font-size:15px;">Pagar agora</a>
+<a href="{payment_url}" style="display:inline-block;background:#202867;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 32px;border-radius:8px;font-size:15px;">Pagar agora</a>
 </td></tr>
 <tr><td style="padding:16px 32px 28px;">
 <p style="margin:0;font-size:12px;color:#8a96ad;line-height:1.5;">
@@ -548,7 +548,7 @@ def _build_paid_reminder_html(order: Dict[str, Any], tickets_url: str) -> str:
 <body style="margin:0;padding:0;background:#eef1f6;font-family:Arial,Helvetica,sans-serif;color:#1f2a44;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f6;padding:28px 0;"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:10px;overflow:hidden;">
-<tr><td style="background:#024DDF;padding:26px 32px;text-align:center;">
+<tr><td style="background:#202867;padding:26px 32px;text-align:center;">
 <h1 style="margin:0;font-size:21px;color:#fff;font-weight:700;">Seus ingressos</h1>
 <p style="margin:6px 0 0 0;color:#dbe7ff;font-size:13px;">{BRAND_NAME}</p></td></tr>
 <tr><td style="padding:28px 32px 6px;">
@@ -556,7 +556,7 @@ def _build_paid_reminder_html(order: Dict[str, Any], tickets_url: str) -> str:
 <p style="margin:0;font-size:14px;color:#4b5a7a;line-height:1.55;">O pagamento do pedido <strong style="color:#1f2a44;">#{order_number}</strong> ({event_title}) foi confirmado &mdash; total de R$ {total}. Seus ingressos est&atilde;o dispon&iacute;veis no bot&atilde;o abaixo.</p>
 </td></tr>
 <tr><td style="padding:22px 32px 6px;text-align:center;">
-<a href="{tickets_url}" style="display:inline-block;background:#024DDF;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 32px;border-radius:8px;font-size:15px;">Ver meus ingressos</a>
+<a href="{tickets_url}" style="display:inline-block;background:#202867;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 32px;border-radius:8px;font-size:15px;">Ver meus ingressos</a>
 </td></tr>
 <tr><td style="padding:16px 32px 24px;text-align:center;background:#f6f8fc;border-top:1px solid #e5e9f1;">
 <p style="margin:0;color:#8a96ad;font-size:12px;">&copy; {BRAND_NAME}</p></td></tr>
@@ -737,7 +737,7 @@ def _build_ticket_card_html(
     poster_url: str,
     qr_src: Optional[str] = None,
 ) -> str:
-    """Render ONE ticket card as inline HTML table, Ticketmaster-style.
+    """Render ONE ticket card as inline HTML table, Eventinho-style.
     `qr_src` wins when provided (e.g. 'cid:qr_0' for an attached PNG). Falls
     back to `qr_data_uri` for callers that still embed the QR as a data URI.
     The QR sits front-and-center next to the event details (no reserved
@@ -757,7 +757,7 @@ def _build_ticket_card_html(
   <tr><td style="padding:18px 22px 6px;" valign="top">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
       <tr>
-        <td style="font-size:26px;font-weight:900;color:#0a47e1;letter-spacing:-0.5px;font-family:Arial,Helvetica,sans-serif;">
+        <td style="font-size:26px;font-weight:900;color:#202867;letter-spacing:-0.5px;font-family:Arial,Helvetica,sans-serif;">
           {html.escape(_from_name())}
         </td>
         <td align="right" style="font-size:12px;color:#8a96ad;">{index}/{total}</td>
@@ -1009,7 +1009,7 @@ def _build_tickets_html(order: Dict[str, Any]) -> tuple:
 <table role="presentation" width="720" cellpadding="0" cellspacing="0" border="0"
   style="max-width:720px;width:100%;margin:0 auto 18px;font-family:Arial,Helvetica,sans-serif;color:#1f2a44;">
   <tr><td style="padding:20px 22px 4px;">
-    <div style="font-size:22px;font-weight:800;color:#0a47e1;margin:0 0 6px;">Pagamento confirmado!</div>
+    <div style="font-size:22px;font-weight:800;color:#202867;margin:0 0 6px;">Pagamento confirmado!</div>
     <div style="font-size:14px;color:#4b5a7a;line-height:1.55;">
       Olá, <b>{html.escape(customer_name)}</b>! Aqui {'estão seus ingressos' if qty > 1 else 'está seu ingresso'} para <b>{html.escape(event_title)}</b>.<br>
       Apresente o QR Code na entrada do evento. Guarde este e-mail — ele vale como seu ingresso digital.

@@ -72,7 +72,7 @@ class Event(BaseModel):
     hero_order: int = 999
     hero_style: str = "overlay"  # "overlay" (default – texto branco sobre imagem) ou "banner" (só arte)
     tags: List[str] = []
-    # --- Optional rich fields (for full Ticketmaster-style event pages like BTS) ---
+    # --- Optional rich fields (for full Eventinho-style event pages like BTS) ---
     sessions: Optional[List[dict]] = None      # [{date_label, city, venue, status}]
     sectors: Optional[List[dict]] = None       # [{name, color, full_price, half_price}]
     stadium_map: Optional[str] = None          # path to stadium illustration image
@@ -111,7 +111,7 @@ class Destaque(BaseModel):
     slug: Optional[str] = None
 
 
-# ---------- Destaques | São Paulo e Região (mirrors original Ticketmaster layout) ----------
+# ---------- Destaques | São Paulo e Região (mirrors original Eventinho layout) ----------
 DESTAQUES: List[dict] = [
     {"venue": "Estádio MorumBIS",
      "title": "BTS World Tour | Arirang - São Paulo",
@@ -166,7 +166,7 @@ DESTAQUES: List[dict] = [
 ]
 
 
-# ---------- Experiences (Experiências section, matches Ticketmaster original) ----------
+# ---------- Experiences (Experiências section, matches Eventinho original) ----------
 EXPERIENCES: List[dict] = [
     {"venue": "Estádio MorumBIS", "title": "BTS World Tour | Arirang",
      "city": "São Paulo", "dates": "28 de Novembro de 2026",
@@ -689,7 +689,7 @@ EVENTS_SEED = [
                 "Check-in exclusivo e equipe dedicada de atendimento VIP no local",
             ],
             "notes": [
-                "As informações de local e horário do check-in dos Pacotes VIP serão enviadas por e-mail pela vipnation@engage.ticketmaster.com. Caso não receba até 24h antes do show, entre em contato com info@vipnation.com.",
+                "As informações de local e horário do check-in dos Pacotes VIP serão enviadas por e-mail pela vipnation@eventinho.com.br. Caso não receba até 24h antes do show, entre em contato com info@vipnation.com.",
                 "Os ingressos de Pacotes VIP não são transferíveis.",
                 "O benefício da meia-entrada é aplicado apenas sobre o valor do ingresso que dá acesso ao evento, conforme a legislação vigente — não se estende aos serviços adicionais que compõem os Pacotes VIP.",
             ],
@@ -1439,7 +1439,7 @@ async def seed_db():
 # ---------- Routes ----------
 @api_router.get("/")
 async def root():
-    return {"message": "Ticketmaster Clone API"}
+    return {"message": "Eventinho Clone API"}
 
 
 @api_router.get("/events", response_model=List[Event])
@@ -2003,7 +2003,7 @@ async def get_public_banner():
     doc = await db.settings.find_one({"_id": "banner"}, {"_id": 0})
     if not doc or not doc.get("enabled"):
         return {"enabled": False, "text": ""}
-    return {"enabled": True, "text": doc.get("text", ""), "color": doc.get("color", "#024DDF")}
+    return {"enabled": True, "text": doc.get("text", ""), "color": doc.get("color", "#202867")}
 
 
 # ---------- Admin (painel do dono) ----------
@@ -3042,13 +3042,13 @@ async def admin_patch_site_event(slug: str, payload: SiteEventPatch, _: dict = D
 class BannerPayload(BaseModel):
     enabled: bool
     text: str = ""
-    color: str = "#024DDF"
+    color: str = "#202867"
 
 
 @api_router.get("/admin/banner")
 async def admin_get_banner(_: dict = Depends(require_admin)):
     doc = await db.settings.find_one({"_id": "banner"}, {"_id": 0})
-    return doc or {"enabled": False, "text": "", "color": "#024DDF"}
+    return doc or {"enabled": False, "text": "", "color": "#202867"}
 
 
 @api_router.post("/admin/banner")
@@ -3064,14 +3064,14 @@ async def admin_set_banner(payload: BannerPayload, _: dict = Depends(require_adm
 # ---------- Admin: Chave PIX ----------
 class PixKeyPayload(BaseModel):
     pix_key: str = ""
-    merchant_name: str = "TICKETMASTER BRASIL"
+    merchant_name: str = "EVENTINHO BRASIL"
     merchant_city: str = "SAO PAULO"
 
 
 @api_router.get("/admin/payment")
 async def admin_get_payment(_: dict = Depends(require_admin)):
     doc = await db.settings.find_one({"_id": "payment"}, {"_id": 0})
-    return doc or {"pix_key": "", "merchant_name": "TICKETMASTER BRASIL", "merchant_city": "SAO PAULO"}
+    return doc or {"pix_key": "", "merchant_name": "EVENTINHO BRASIL", "merchant_city": "SAO PAULO"}
 
 
 @api_router.post("/admin/payment")
@@ -3088,7 +3088,7 @@ async def admin_set_payment(payload: PixKeyPayload, _: dict = Depends(require_ad
 async def public_pix_key():
     doc = await db.settings.find_one({"_id": "payment"}, {"_id": 0})
     if not doc:
-        return {"pix_key": "", "merchant_name": "TICKETMASTER BRASIL", "merchant_city": "SAO PAULO"}
+        return {"pix_key": "", "merchant_name": "EVENTINHO BRASIL", "merchant_city": "SAO PAULO"}
     return doc
 
 
@@ -3164,7 +3164,7 @@ async def admin_test_telegram(_: dict = Depends(require_admin)):
     cfg = await db.settings.find_one({"_id": "telegram"}, {"_id": 0})
     if not cfg or not cfg.get("bot_token") or not cfg.get("chat_id"):
         raise HTTPException(status_code=400, detail="Configure bot_token e chat_id primeiro")
-    ok, err = await _tg_send(cfg["bot_token"], cfg["chat_id"], "✅ Conexão com o Telegram funcionando — TicketMaster Painel")
+    ok, err = await _tg_send(cfg["bot_token"], cfg["chat_id"], "✅ Conexão com o Telegram funcionando — Eventinho Painel")
     if not ok:
         raise HTTPException(status_code=400, detail=f"Falha no Telegram: {err}")
     return {"ok": True}

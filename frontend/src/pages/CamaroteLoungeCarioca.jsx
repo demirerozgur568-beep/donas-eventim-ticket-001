@@ -115,7 +115,7 @@ const INFO = (
       <li>Opcional: alimentação à parte — fast food, aperitivos e demais opções serão comercializadas separadamente, não estando inclusas no valor do ingresso.</li>
       <li>Camisas: não haverá necessidade de utilização de camisa específica para acesso ou participação nos ensaios técnicos.</li>
       <li>Transfer: não haverá serviço de transfer nos ensaios técnicos. O deslocamento é de responsabilidade de cada convidado.</li>
-      <li>Acesso ao evento: entrada realizada através do sistema de ingresso facial da Ticketmaster (a confirmar).</li>
+      <li>Acesso ao evento: entrada realizada através do sistema de ingresso facial da Eventinho (a confirmar).</li>
     </ul>
   </>
 );

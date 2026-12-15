@@ -116,7 +116,7 @@ const INFO = (
 
     <h3 style={{ marginTop: 32, fontSize: 18, letterSpacing: 2 }}>REGRAS LIESA</h3>
     <p>O cliente pode ser retirado do evento, sem direito a reembolso, caso ingresse ou permaneça no local sem o devido credenciamento, caso tente ultrapassar os limites de acesso, como a pista de desfile do Sambódromo, ou adote conduta incompatível com a ética e respeito ao próximo.</p>
-    <p>Ao comprar o ingresso, o consumidor entende e concorda que seus dados pessoais poderão ser disponibilizados à LIESA e à Ticketmaster para fins de controle de acesso ao evento. Caso a compra seja feita para terceiros — familiares, amigos ou convidados —, é responsabilidade de quem compra informar previamente cada um deles sobre esse compartilhamento de dados, já que o acesso ao NOSSO depende do cadastramento facial e da credencial pessoal e intransferível de cada participante.</p>
+    <p>Ao comprar o ingresso, o consumidor entende e concorda que seus dados pessoais poderão ser disponibilizados à LIESA e à Eventinho para fins de controle de acesso ao evento. Caso a compra seja feita para terceiros — familiares, amigos ou convidados —, é responsabilidade de quem compra informar previamente cada um deles sobre esse compartilhamento de dados, já que o acesso ao NOSSO depende do cadastramento facial e da credencial pessoal e intransferível de cada participante.</p>
   </>
 );
 

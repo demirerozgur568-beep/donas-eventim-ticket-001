@@ -74,8 +74,8 @@ const INFO = (
     <h3 style={{ marginTop: 32, fontSize: 18, letterSpacing: 2 }}>CREDENCIAMENTO OBRIGATÓRIO NO MEETING POINT</h3>
     <ul style={{ margin: "4px 0 0 0", paddingLeft: 20, lineHeight: 1.9 }}>
       <li>Todo cliente que adquiriu o ingresso do Camarote Rio deverá comparecer ao ponto de encontro para realização do credenciamento, que será realizado no <strong>Jockey Club Brasileiro, na Gávea</strong>.</li>
-      <li>No momento do credenciamento, para validação do ingresso e retirada da camisa de uso compulsório, serão necessários o comprovante de compra (e-mail ou QR Code da Ticketmaster) e um documento de identificação original com foto.</li>
-      <li>Caso você compre um ingresso para terceiro, deverá transferir o ticket para o real usuário usando sua conta Ticketmaster/Quentro, impreterivelmente antes do credenciamento obrigatório.</li>
+      <li>No momento do credenciamento, para validação do ingresso e retirada da camisa de uso compulsório, serão necessários o comprovante de compra (e-mail ou QR Code da Eventinho) e um documento de identificação original com foto.</li>
+      <li>Caso você compre um ingresso para terceiro, deverá transferir o ticket para o real usuário usando sua conta Eventinho/Quentro, impreterivelmente antes do credenciamento obrigatório.</li>
       <li>Não é possível, em hipótese alguma, a realização do processo de credenciamento no Sambódromo. Planeje-se para ir ao Meeting Point.</li>
     </ul>
 
@@ -86,7 +86,7 @@ const INFO = (
       <p><strong>Classificação:</strong> 18 anos. Menores acima de 5 anos acompanhados dos respectivos responsáveis legais.</p>
       <p><strong>Taxa de Serviço Online:</strong> Sem taxa.</p>
       <p><strong>Limite de ingressos por CPF:</strong> 04 (por dia).</p>
-      <p style={{ marginTop: 16 }}><strong>Início das Vendas:</strong> 17/08/2026 às 12h00 em www.ticketmaster.com.br.</p>
+      <p style={{ marginTop: 16 }}><strong>Início das Vendas:</strong> 17/08/2026 às 12h00 em www.eventinho.com.br.</p>
       <p>Os ingressos adquiridos não poderão ter as suas datas alteradas.</p>
       <p><strong>Para compras online:</strong> parcelamento em até 6x sem juros e de 7x a 12x com juros.</p>
     </div>

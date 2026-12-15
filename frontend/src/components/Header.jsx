@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useAuth } from "../context/AuthContext";
 import { playClick } from "../lib/sounds";
 
-// Font stack used across the header — mirrors the original Ticketmaster site
+// Font stack used across the header — mirrors the original Eventinho site
 const HEADER_FONT = '"Averta", "Mulish", "Helvetica Neue", Helvetica, Arial, sans-serif';
 
 export default function Header({ initialQuery = "", showSearch = true }) {
@@ -67,8 +67,8 @@ export default function Header({ initialQuery = "", showSearch = true }) {
         <div className="max-w-[1440px] mx-auto px-4 md:px-10 py-3 flex items-center justify-between gap-3">
           <Link to="/" className="flex items-center shrink-0" data-testid="logo-link">
             <img
-              src="/brand/ticketmaster-logo.png"
-              alt="ticketmaster"
+              src="/brand/eventinho-logo.svg"
+              alt="eventinho"
               className="h-5 md:h-6 w-auto select-none"
               style={{ filter: "brightness(0) invert(1)" }}
               draggable={false}

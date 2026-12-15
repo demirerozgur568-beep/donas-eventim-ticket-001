@@ -1,4 +1,4 @@
-/* DR Auth Modal — Login + Cadastro overlay (Ticketmaster style) */
+/* DR Auth Modal — Login + Cadastro overlay (Eventinho style) */
 (function(){
   if (window.__drAuthLoaded) return; window.__drAuthLoaded = true;
 
@@ -20,7 +20,7 @@
       .col-xs-12, .col-xs-6, .col-sm-4, .col-sm-6, .col-sm-8 { padding-left: 12px !important; padding-right: 12px !important; }
 
       /* compre-agora — replace the giant blue "Ingressos" button area with
-         the original Ticketmaster banner image (Rio Carnaval 2027 Club / Vendas
+         the original Eventinho banner image (Rio Carnaval 2027 Club / Vendas
          Abertas / Garanta já seu lugar). Banner glued under the header.
          The "Ingressos" button stays below the banner. */
       .main_content.event_13783 [id=eventCover] .hidden-xs { display: none !important; }
@@ -62,7 +62,7 @@
       #event_content h1, #event_content h2, .detail-container h1, .detail-container h2 {
         font-size: 17px !important; line-height: 1.25 !important; margin: 14px 12px 10px !important;
       }
-      /* Day cards (Ticketmaster ships them as <h2 class="show-header"> with
+      /* Day cards (Eventinho ships them as <h2 class="show-header"> with
          20px padding and 17px font on mobile — way too tall) */
       .festival-selection .show-header, .show-header {
         padding: 10px 14px !important;
@@ -155,7 +155,7 @@
         min-width: 0 !important;
       }
 
-      /* /checkout (insurance offer) — the original Ticketmaster page renders
+      /* /checkout (insurance offer) — the original Eventinho page renders
          the option cards with very large bold titles that occupy half the
          screen. Compact the typography and tighten the list-group items. */
       .list_group .list-group-item, .list-group .list-group-item,
@@ -342,7 +342,7 @@
         padding: 12px 36px !important;
         font-size: 14px !important; font-weight: 700 !important;
         letter-spacing: .3px !important; margin: 0 !important;
-        background: #0a47e1 !important; color: #fff !important;
+        background: #202867 !important; color: #fff !important;
         border: 0 !important; border-radius: 4px !important;
         text-align: center !important;
         cursor: pointer;
@@ -389,8 +389,8 @@
       .options-cart button.btn-primary,
       .options-cart a.btn-primary.continue,
       .options-cart a.btn-primary.btn-block.next {
-        background: #0a47e1 !important; color: #fff !important;
-        border: 1px solid #0a47e1 !important;
+        background: #202867 !important; color: #fff !important;
+        border: 1px solid #202867 !important;
       }
       .options-cart a.btn-primary[disabled],
       .options-cart a.btn-primary.disabled,
@@ -402,7 +402,7 @@
       .options-cart a#back_to_options,
       .options-cart a.btn-default,
       .options-cart button.btn-default {
-        background: #fff !important; color: #0a47e1 !important;
+        background: #fff !important; color: #202867 !important;
         border: 1px solid #d4d8e0 !important;
       }
 
@@ -458,11 +458,11 @@
       #checkout-resume .resume-total > div:first-child #tickets_qty {
         display: inline-flex; align-items: center; justify-content: center;
         min-width: 24px; height: 24px; padding: 0 7px;
-        background: #eef2ff; color: #0a47e1; border-radius: 4px;
+        background: #eef2ff; color: #202867; border-radius: 4px;
         font-size: 13px; font-weight: 700;
       }
       #checkout-resume .resume-total > div:first-child small { font-size: 13px !important; color: #222 !important; font-weight: 500; text-transform: none !important; }
-      #checkout-resume .resume-total #summary-total { font-size: 16px !important; font-weight: 800 !important; color: #0a47e1 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+      #checkout-resume .resume-total #summary-total { font-size: 16px !important; font-weight: 800 !important; color: #202867 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
       #checkout-resume .resume-total .fas {
         font-size: 13px !important; color: #5a6480 !important;
         transition: transform .2s !important; margin-left: 4px !important;
@@ -478,11 +478,11 @@
       }
       /* Cancelar seleção — only inside expanded */
       #checkout-resume:not([data-dr-expanded="1"]) .cancel-buy { display: none !important; }
-      #checkout-resume[data-dr-expanded="1"] .resume-header .cancel-buy { display: inline-block !important; color: #0a47e1 !important; font-size: 13px !important; font-weight: 600 !important; margin-right: 12px; }
-      #checkout-resume[data-dr-expanded="1"] .resume-body .cancel-buy { display: inline-block !important; color: #0a47e1 !important; font-size: 13px !important; font-weight: 600 !important; padding: 10px 0 4px; }
+      #checkout-resume[data-dr-expanded="1"] .resume-header .cancel-buy { display: inline-block !important; color: #202867 !important; font-size: 13px !important; font-weight: 600 !important; margin-right: 12px; }
+      #checkout-resume[data-dr-expanded="1"] .resume-body .cancel-buy { display: inline-block !important; color: #202867 !important; font-size: 13px !important; font-weight: 600 !important; padding: 10px 0 4px; }
       #checkout-resume .resume-footer .cancel-buy { display: none !important; }
       /* Hide the floating accessibility A-/A+ font-size control on mobile.
-         The Ticketmaster template ships it as <div class="accesibility">
+         The Eventinho template ships it as <div class="accesibility">
          (note original typo) with #decreaseFontSize / #increaseFontSize.
          Desktop continues to see the control. */
       .accesibility, .accessibility,
@@ -715,7 +715,7 @@
       img.dataset.drLogoSwapped = '1';
     });
 
-    // The Ticketmaster template renders the small round event logo as a
+    // The Eventinho template renders the small round event logo as a
     // <div class="thumb"> with an inline background-image (base64 JPG of
     // the Rio Carnaval 2027 logo) — NOT an <img>. We also target .thumb and a
     // few other CSS-background containers used on checkout/pagamento/pix.
@@ -775,13 +775,13 @@
   .dr-auth-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:99998; display:none; align-items:flex-start; justify-content:center; padding:60px 16px; overflow-y:auto; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
   .dr-auth-backdrop.show { display:flex; }
   .dr-auth-card { background:#fff; border-radius:12px; max-width:560px; width:100%; padding:36px 40px; box-shadow:0 12px 40px rgba(0,0,0,.25); position:relative; }
-  .dr-auth-close { position:absolute; top:14px; right:18px; background:none; border:0; color:#0a47e1; font-size:24px; cursor:pointer; font-weight:600; }
+  .dr-auth-close { position:absolute; top:14px; right:18px; background:none; border:0; color:#202867; font-size:24px; cursor:pointer; font-weight:600; }
   .dr-auth-card h2 { font-size:22px; font-weight:700; color:#222; margin:0 0 6px; }
   .dr-auth-card .switch-line { font-size:14px; color:#222; text-align:center; margin:0 0 22px; }
-  .dr-auth-card .switch-line a { color:#0a47e1; font-weight:600; text-decoration:none; cursor:pointer; }
+  .dr-auth-card .switch-line a { color:#202867; font-weight:600; text-decoration:none; cursor:pointer; }
   .dr-auth-card label { display:block; font-size:14px; font-weight:600; color:#222; margin:14px 0 6px; }
   .dr-auth-card input, .dr-auth-card select { width:100%; padding:11px 12px; border:1px solid #d4d8e0; border-radius:6px; font-size:14px; background:#fff; box-sizing:border-box; color:#222; outline:none; transition:border-color .15s; }
-  .dr-auth-card input:focus, .dr-auth-card select:focus { border-color:#0a47e1; }
+  .dr-auth-card input:focus, .dr-auth-card select:focus { border-color:#202867; }
   .dr-auth-card .row { display:flex; gap:14px; }
   .dr-auth-card .row > div { flex:1; }
   .dr-auth-card .row.phone > div:first-child { flex:0 0 90px; }
@@ -790,8 +790,8 @@
   .dr-auth-card .captcha .left { display:flex; align-items:center; gap:10px; }
   .dr-auth-card .captcha .check { width:20px; height:20px; border-radius:50%; background:#22c55e; display:inline-flex; align-items:center; justify-content:center; color:#fff; font-size:13px; }
   .dr-auth-card .forgot { color:#5a6480; font-size:14px; margin:14px 0 8px; }
-  .dr-auth-card .submit { width:100%; background:#0a47e1; color:#fff; border:0; padding:13px; border-radius:6px; font-size:15px; font-weight:700; cursor:pointer; margin-top:16px; transition:background .15s; }
-  .dr-auth-card .submit:hover { background:#0b3fc7; }
+  .dr-auth-card .submit { width:100%; background:#202867; color:#fff; border:0; padding:13px; border-radius:6px; font-size:15px; font-weight:700; cursor:pointer; margin-top:16px; transition:background .15s; }
+  .dr-auth-card .submit:hover { background:#2a3480; }
   .dr-auth-card .optin { display:flex; gap:10px; align-items:flex-start; margin:16px 0 4px; font-size:12px; color:#444; line-height:1.5; }
   .dr-auth-card .optin input { width:16px; height:16px; margin-top:2px; flex:0 0 16px; }
 
@@ -841,7 +841,7 @@
       '<input type="hidden" id="drSignDocType" value="CPF"/>'+
       '<div class="row"><div><label>Data de nascimento</label><input id="drSignDob" placeholder="DD/MM/AAAA"/></div><div><label>Gênero</label><select id="drSignGender"><option>Selecionar</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não dizer</option></select></div></div>'+
       '<div class="captcha"><div class="left"><span class="check">✓</span><span>Sucesso!</span></div><span style="opacity:.6;font-size:12px">CLOUDFLARE</span></div>'+
-      '<label class="optin"><input type="checkbox" id="drSignOptin"/><span>Deixe-nos mantê-lo informado sobre o que está por vir – incluindo pré-vendas e ofertas exclusivas – por meios eletrônicos (por exemplo, e-mail, ferramentas de mensageria, redes sociais, etc.). Você sempre pode alterar a forma como entramos em contato com você por meio da sua conta Ticketmaster.</span></label>'+
+      '<label class="optin"><input type="checkbox" id="drSignOptin"/><span>Deixe-nos mantê-lo informado sobre o que está por vir – incluindo pré-vendas e ofertas exclusivas – por meios eletrônicos (por exemplo, e-mail, ferramentas de mensageria, redes sociais, etc.). Você sempre pode alterar a forma como entramos em contato com você por meio da sua conta Eventinho.</span></label>'+
       '<button class="submit" id="drSignSubmit" data-testid="signup-submit">Cadastre-se</button>'+
     '</div>'+
   '</div>';

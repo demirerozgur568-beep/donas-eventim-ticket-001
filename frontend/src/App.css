@@ -1,4 +1,4 @@
-/* Ticketmaster-style */
+/* Eventinho-style */
 .App {
   min-height: 100vh;
   background: #ffffff;
@@ -6,9 +6,9 @@
 
 /* Brand blue used across the experience */
 :root {
-  --tm-blue: #024DDF;
-  --tm-blue-dark: #0240b8;
-  --tm-blue-hover: #0246c9;
+  --tm-blue: #202867;
+  --tm-blue-dark: #19204f;
+  --tm-blue-hover: #2a3480;
   --tm-ink: #111318;
   --tm-grey-100: #f3f4f6;
   --tm-grey-200: #e5e7eb;

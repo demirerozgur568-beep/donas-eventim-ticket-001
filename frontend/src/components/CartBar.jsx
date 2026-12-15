@@ -136,7 +136,7 @@ export default function CartBar() {
             </div>
             {groups.map((g) => (
               <div key={g.venueSlug} style={{ marginBottom: 14 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "#024DDF", marginBottom: 6 }}>{g.venue}</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "#202867", marginBottom: 6 }}>{g.venue}</div>
                 {g.list.map((it) => (
                   <div
                     key={it.ticketId}
@@ -261,7 +261,7 @@ export default function CartBar() {
           style={{
             minWidth: 180,
             padding: "14px 28px",
-            background: "#024DDF",
+            background: "#202867",
             color: "#fff",
             border: 0,
             borderRadius: 6,

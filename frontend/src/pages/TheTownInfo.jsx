@@ -6,7 +6,7 @@ export default function TheTownInfo() {
     <div className="tt-info">
       <style>{".tt-info p{margin:0 0 14px;line-height:1.6}.tt-info img{max-width:100%}.tt-info ul{list-style:disc;margin:0 0 14px;padding-left:22px}.tt-info li{margin:0 0 8px;line-height:1.6;display:list-item}"}</style>
       <h3 style={{ ...H, marginTop: 0 }}>Venda geral The Town Card</h3>
-      <p>A venda geral do The Town Card começa em 15/12, às 12h, exclusivamente através do site Ticketmaster.com.br.</p>
+      <p>A venda geral do The Town Card começa em 15/12, às 12h, exclusivamente através do site Eventinho.com.br.</p>
       <p>O The Town Club não é válido como ingresso para acesso ao festival.</p>
 
       <h3 style={H}>Setores:</h3>

@@ -15,7 +15,7 @@
   html body .buy-resume .resume-footer .resume-actions .checkbox #optin {
     position: static !important; float: none !important; flex: 0 0 18px !important;
     width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important;
-    margin: 1px 0 0 0 !important; padding: 0 !important; accent-color: #024DDF; cursor: pointer;
+    margin: 1px 0 0 0 !important; padding: 0 !important; accent-color: #202867; cursor: pointer;
   }
   html body .buy-resume .resume-footer .resume-actions .checkbox label[for="optin"] {
     display: block !important; flex: 1 1 0 !important; min-width: 0 !important; width: auto !important;

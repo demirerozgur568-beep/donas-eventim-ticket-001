@@ -11,7 +11,7 @@ export default function DetalhesVenda({
   onlineRows = [],
   capacityRows = [],
   openBar,
-  vendaGeral = "09/12/2026 às 10h em www.ticketmaster.com.br e às 11h na Bilheteria Oficial.",
+  vendaGeral = "09/12/2026 às 10h em www.eventinho.com.br e às 11h na Bilheteria Oficial.",
   testId = "detalhes-venda",
 }) {
   return (
@@ -19,7 +19,7 @@ export default function DetalhesVenda({
       <style>{`
         .dv{color:#1a1a1a;font-size:15px;line-height:1.7;}
         .dv .dv-note{font-size:13px;font-weight:700;color:#3c4257;margin:0 0 26px;}
-        .dv h3{color:#024DDF;font-size:16px;font-weight:800;letter-spacing:.6px;margin:34px 0 12px;text-transform:uppercase;}
+        .dv h3{color:#202867;font-size:16px;font-weight:800;letter-spacing:.6px;margin:34px 0 12px;text-transform:uppercase;}
         .dv h4{font-size:14px;font-weight:800;margin:18px 0 6px;color:#1a1a1a;}
         .dv p{margin:0 0 10px;}
         .dv ul{margin:6px 0 10px;padding-left:20px;}

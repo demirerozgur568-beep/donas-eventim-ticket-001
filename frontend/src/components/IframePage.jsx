@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 /**
  * Full-page loading overlay shown on iframe pages until the embedded
- * HTML finishes loading. Style mirrors the Ticketmaster "Aguarde um momento"
+ * HTML finishes loading. Style mirrors the Eventinho "Aguarde um momento"
  * loader (white card, blue circular spinner, subtitle).
  */
 export function PageLoader({ subtitle, solid = false }) {
@@ -33,7 +33,7 @@ export function PageLoader({ subtitle, solid = false }) {
               width: 88,
               height: 88,
               border: "6px solid rgba(10,71,225,0.18)",
-              borderTopColor: "#0a47e1",
+              borderTopColor: "#202867",
               borderRadius: "50%",
               margin: "0 auto 28px",
               animation: "dr-spin 0.9s linear infinite",

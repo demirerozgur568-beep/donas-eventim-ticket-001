@@ -88,7 +88,7 @@ export default function AdminEvents() {
   return (
     <div className="px-3 py-4 md:px-8 md:py-8" style={{ fontFamily: FONT }}>
       <h1 className="font-extrabold text-[28px] md:text-[32px] text-[#0b1a33]">
-        Meus eventos<span style={{ color: "#026cdf" }}>.</span>
+        Meus eventos<span style={{ color: "#202867" }}>.</span>
       </h1>
       <p className="text-[14px] text-gray-500 mt-1">Todos os eventos exibidos no seu site, em um só lugar.</p>
 

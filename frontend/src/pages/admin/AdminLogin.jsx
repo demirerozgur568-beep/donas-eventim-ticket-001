@@ -39,15 +39,15 @@ export default function AdminLogin() {
             data-testid="admin-login-logo"
           >
             <img
-              src="/brand/ticketmaster-logo.png"
-              alt="ticketmaster"
+              src="/brand/eventinho-logo.svg"
+              alt="eventinho"
               className="h-6 md:h-7 w-auto select-none"
               style={{ filter: "brightness(0) invert(1)" }}
               draggable={false}
             />
           </div>
           <div className="text-center">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-gray-500">ticketmaster br</div>
+            <div className="text-[11px] uppercase tracking-[0.2em] text-gray-500">eventinho br</div>
             <h1 className="font-bold text-[20px]" style={{ color: "rgb(51,51,51)" }}>
               Painel Administrativo
             </h1>

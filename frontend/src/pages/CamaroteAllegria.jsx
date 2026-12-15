@@ -81,7 +81,7 @@ const INFO = (
       <p>É expressamente proibido o retorno ao evento após a saída.</p>
       <p>Evento permitido somente para maiores de 18 anos.</p>
       <p>Não nos responsabilizamos por custos de hospedagem.</p>
-      <p>A Ticketmaster é a única plataforma oficial de vendas. Não nos responsabilizamos por convites adquiridos em outro local.</p>
+      <p>A Eventinho é a única plataforma oficial de vendas. Não nos responsabilizamos por convites adquiridos em outro local.</p>
       <p>Não será permitida, sob qualquer hipótese, a solicitação ou efetivação de cancelamento, estorno ou reembolso de ingressos no dia de realização do evento.</p>
       <p>Os ingressos para compras online serão exclusivamente em formato digital e estarão disponíveis 30 dias antes do evento. Enviaremos ao e-mail de cadastro dos compradores a disponibilidade dos ingressos no app Quentro.</p>
     </div>

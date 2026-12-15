@@ -50,7 +50,7 @@ const KIND_META = {
   email_tickets_sent: {
     icon: Ticket,
     label: "E-mail de ingressos enviado",
-    bg: "#0a47e1",
+    bg: "#202867",
   },
 };
 

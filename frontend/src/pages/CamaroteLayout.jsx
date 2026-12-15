@@ -213,7 +213,7 @@ export default function CamaroteLayout({
           .cl-inline-panel { display: block; }
           .cl-date-card { margin-bottom: 0 !important; border-radius: 8px 8px 0 0 !important; }
           .cl-date-card.not-active { margin-bottom: 10px !important; border-radius: 8px !important; }
-          .cl-inline-panel-inner { background: #fff; border: 2px solid #024DDF; border-top: 0; border-radius: 0 0 8px 8px; padding: 18px 16px; margin-bottom: 10px; animation: cl-slide-down .2s ease; }
+          .cl-inline-panel-inner { background: #fff; border: 2px solid #202867; border-top: 0; border-radius: 0 0 8px 8px; padding: 18px 16px; margin-bottom: 10px; animation: cl-slide-down .2s ease; }
           @keyframes cl-slide-down { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
         }
         @media (min-width: 861px) {
@@ -247,7 +247,7 @@ export default function CamaroteLayout({
         .cl-accordion .cl-date-label { font-size: 13.5px !important; }
         .cl-accordion .cl-date-sub { font-size: 11.5px !important; }
         .cl-accordion .cl-date-toggle { width: 24px !important; height: 24px !important; font-size: 15px !important; }
-        .cl-accordion .cl-inline-panel-inner { background: #fff; border: 2px solid #024DDF; border-top: 0; border-radius: 0 0 8px 8px; padding: 14px 18px 6px; margin-bottom: 10px; animation: cl-slide-down .18s ease; }
+        .cl-accordion .cl-inline-panel-inner { background: #fff; border: 2px solid #202867; border-top: 0; border-radius: 0 0 8px 8px; padding: 14px 18px 6px; margin-bottom: 10px; animation: cl-slide-down .18s ease; }
         .cl-accordion .cl-panel-title { font-size: 14.5px !important; }
         .cl-accordion .cl-panel-venue { margin-top: 10px !important; padding: 7px 11px !important; font-size: 12px !important; }
         .cl-accordion .cl-ticket-list { margin-top: 12px !important; }
@@ -262,8 +262,8 @@ export default function CamaroteLayout({
         @keyframes cl-slide-down { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
       `}</style>
       {/* Header */}
-      <header style={{ background: "#024DDF", color: "#fff", padding: "14px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", position: "relative" }}>
-        <a href="/" style={{ color: "#fff", fontSize: 22, fontWeight: 800, fontStyle: "italic", textDecoration: "none" }} data-testid={`${slug}-home-link`}>ticketmaster</a>
+      <header style={{ background: "#202867", color: "#fff", padding: "14px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", position: "relative" }}>
+        <a href="/" style={{ color: "#fff", fontSize: 22, fontWeight: 800, fontStyle: "italic", textDecoration: "none" }} data-testid={`${slug}-home-link`}>eventinho</a>
         <nav className="cl-header-nav">
           <a href="#" onClick={(e) => e.preventDefault()} style={{ color: "#fff", textDecoration: "none" }}>Suporte ao Fã</a>
           <a href="#" onClick={(e) => e.preventDefault()} style={{ color: "#fff", textDecoration: "none" }}>Entrar / Cadastre-se</a>
@@ -324,7 +324,7 @@ export default function CamaroteLayout({
                       justifyContent: "space-between",
                       gap: 12,
                       background: "#fff",
-                      border: active ? "2px solid #024DDF" : "1px solid #e4e6ec",
+                      border: active ? "2px solid #202867" : "1px solid #e4e6ec",
                       borderRadius: 8,
                       padding: "14px 16px",
                       marginBottom: 10,
@@ -367,7 +367,7 @@ export default function CamaroteLayout({
             {!current ? (
               <div data-testid="empty-state" style={{ display: "grid", placeItems: "center", minHeight: 280, textAlign: "center", color: "#5e6473" }}>
                 <div>
-                  <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#024DDF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ margin: "0 auto 14px" }}>
+                  <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#202867" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ margin: "0 auto 14px" }}>
                     <rect x="3" y="4" width="18" height="18" rx="2" />
                     <path d="M16 2v4M8 2v4M3 10h18" />
                   </svg>

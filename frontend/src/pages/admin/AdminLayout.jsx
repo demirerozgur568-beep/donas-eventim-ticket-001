@@ -65,7 +65,7 @@ export default function AdminLayout() {
           <Menu size={24} />
         </button>
         <div className="min-w-0 leading-tight">
-          <div className="text-[9px] uppercase tracking-[0.25em] text-white/50">ticketmaster br</div>
+          <div className="text-[9px] uppercase tracking-[0.25em] text-white/50">eventinho br</div>
           <div className="font-bold text-[15px] truncate">{current ? current.label : "Painel Administrativo"}</div>
         </div>
       </header>
@@ -88,7 +88,7 @@ export default function AdminLayout() {
         <div className={`border-b border-white/10 flex items-center ${collapsed ? "justify-center py-5" : "justify-between px-5 py-5"}`}>
           {!collapsed && (
             <div className="min-w-0">
-              <div className="text-[10px] uppercase tracking-[0.25em] text-white/50">ticketmaster br</div>
+              <div className="text-[10px] uppercase tracking-[0.25em] text-white/50">eventinho br</div>
               <div className="mt-1 font-bold text-[15px] leading-tight">Painel<br />Administrativo</div>
             </div>
           )}
