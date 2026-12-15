@@ -1,0 +1,108 @@
+/* Home — layout mobile (Android/iOS), inspirado na home original do Ticketmaster */
+.dr-banner-pause { display: none; }
+#dr-search-msg { color: #fff; font-size: 14px; margin: 10px 2px 0; }
+
+@media (max-width: 767px) {
+  body { background: #fff !important; padding-top: 72px !important; }
+  main#container { padding-top: 0 !important; margin-top: 0 !important; }
+
+  /* Cabeçalho */
+  header .navbar, header .navbar-container { height: 72px !important; min-height: 72px; }
+  header .navbar { background: #024DDF !important; margin: 0 !important; }
+  header .navbar-container { display: flex !important; align-items: center; justify-content: space-between; padding: 0 20px !important; }
+  header .navbar-logo { display: flex; align-items: center; height: 72px; }
+  header .navbar-logo .logo-light { height: 72px !important; width: auto !important; max-width: 170px; padding: 22px 0; object-fit: contain; }
+  header .navbar .navbar-toggle-menu { display: none !important; }
+  #dr-hamb-btn { right: 14px !important; width: 44px !important; height: 44px !important; }
+  #dr-hamb-btn span { left: 8px !important; right: 8px !important; height: 3px !important; border-radius: 2px; }
+  #dr-hamb-btn span:nth-child(1) { top: 12px !important; }
+  #dr-hamb-btn span:nth-child(2) { top: 21px !important; }
+  #dr-hamb-btn span:nth-child(3) { top: 30px !important; }
+  a.skip-link { transform: translateY(-150%) !important; border: 0 !important; box-shadow: none !important; }
+
+  /* Busca */
+  body section.home-section-search div.block_search div.block_content { padding: 0 !important; }
+  section.home-section-search { display: block !important; background: #024DDF !important; padding: 14px 16px 34px !important; margin: 0 !important; min-height: 0 !important; height: auto !important; }
+  section.home-section-search .block_search, section.home-section-search .block_content,
+  section.home-section-search .block_content { padding: 0 !important; }
+  section.home-section-search .block_search,
+  section.home-section-search .search { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  section.home-section-search form.search_box {
+    display: flex !important; align-items: center; width: 100%; height: 52px; margin: 0;
+    background: #fff; border-radius: 6px; padding: 4px; gap: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  section.home-section-search #inputSearch {
+    flex: 1 1 auto; min-width: 0; height: 44px; min-height: 0 !important; border: 0 !important; outline: 0; background: transparent !important;
+    padding: 0 10px; font-size: 16px !important; color: #262626; box-shadow: none !important;
+  }
+  section.home-section-search #inputSearch::placeholder { color: #9a9a9a; }
+  section.home-section-search #searchEvent {
+    flex: 0 0 60px; width: 60px; height: 44px; min-height: 44px; border: 0; border-radius: 4px;
+    background: #024DDF !important; color: #fff; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  section.home-section-search #searchEvent span { display: none !important; }
+  section.home-section-search #searchEvent svg { width: 24px; height: 24px; stroke: #fff; fill: none; display: block !important; }
+
+  /* Banner principal (quadrado, como no original) */
+  #dr-home-banner { background: #fff !important; padding: 0 !important; }
+  #dr-home-banner .dr-banner-root { aspect-ratio: 1 / 1; max-height: 560px; background: #fff; }
+  #dr-home-banner .dr-slide picture { display: block; width: 100%; height: 100%; }
+  #dr-home-banner .dr-slide img { object-fit: cover; }
+  #dr-home-banner .dr-slide-caption { display: none; }
+  #dr-home-banner .dr-banner-arrow {
+    width: 52px; height: 52px; min-height: 52px; border-radius: 4px; background: rgba(80,80,80,.78);
+    font-size: 22px; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  #dr-home-banner .dr-banner-prev { left: 16px; }
+  #dr-home-banner .dr-banner-next { right: 16px; }
+  #dr-home-banner .dr-banner-dots { left: 16px; right: auto; bottom: 28px; transform: none; gap: 10px; }
+  #dr-home-banner .dr-banner-dot { width: 9px; height: 9px; min-height: 9px; background: rgba(255,255,255,.65); padding: 0; transition: width .25s ease, background-color .25s ease; }
+  #dr-home-banner .dr-banner-dot-active { width: 28px; border-radius: 5px; background: #fff; }
+  #dr-home-banner .dr-banner-pause {
+    display: flex; align-items: center; justify-content: center; position: absolute; right: 14px; bottom: 14px; z-index: 3;
+    width: 46px; height: 46px; min-height: 46px; padding: 0; border: 0; border-radius: 50%;
+    background: rgba(40,40,40,.85); color: #fff; cursor: pointer;
+  }
+  #dr-home-banner .dr-banner-pause.is-paused svg { display: none; }
+  #dr-home-banner .dr-banner-pause.is-paused::after {
+    content: ""; display: block; margin-left: 3px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff;
+  }
+
+  /* Experiências */
+  section.standard_card { background: #fff !important; padding: 0 !important; }
+  section.standard_card .block_content { padding: 44px 20px 12px !important; }
+  section.standard_card .list_title { margin-bottom: 18px !important; }
+  section.standard_card .block_title { font-size: 28px !important; font-weight: 800 !important; color: #262626 !important; margin: 0 !important; letter-spacing: -.2px; }
+  section.standard_card .events_grid { display: flex !important; flex-direction: column; gap: 22px; }
+  section.standard_card .grid_element {
+    background: #fff; border: 1px solid #e3e6ee; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 10px rgba(2,77,223,.08);
+  }
+  section.standard_card .grid_element > a { display: block; color: inherit; text-decoration: none; }
+  section.standard_card .grid_element .grid-date.sf-hidden {
+    display: block !important; background: #024DDF; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .3px;
+    text-transform: uppercase; padding: 9px 14px; border: 0; border-radius: 0; position: static; width: auto;
+  }
+  section.standard_card .grid_element .image { width: 100%; height: auto !important; aspect-ratio: 1 / 1; background: #f4f1ee; overflow: hidden; }
+  section.standard_card .grid_element .image picture, section.standard_card .grid_element .image img { display: block; width: 100%; height: 100%; }
+  section.standard_card .grid_element .image img { object-fit: cover !important; background: transparent !important; }
+  section.standard_card .grid_element .information { padding: 16px 16px 20px; display: block; }
+  section.standard_card .grid_element .item_title { font-size: 18px; font-weight: 800; color: #262626; margin: 0 0 4px; text-transform: uppercase; line-height: 1.25; }
+  section.standard_card .grid_element .details strong { display: block; font-size: 14px; font-weight: 500; color: #555; text-transform: uppercase; margin-bottom: 14px; }
+  section.standard_card .grid_element .grid_link {
+    display: block; width: 100%; text-align: center; background: #024DDF; color: #fff; font-weight: 700; font-size: 15px;
+    letter-spacing: .6px; text-transform: uppercase; padding: 13px 16px; border-radius: 4px;
+  }
+
+  /* Experiências compactas: uma abaixo da outra */
+  section.standard_card .block_content { padding: 32px 14px 8px !important; }
+  section.standard_card .block_title { font-size: 24px !important; }
+  section.standard_card .events_grid { display: flex !important; flex-direction: column; align-items: center; gap: 16px; }
+  section.standard_card .grid_element { display: flex; flex-direction: column; width: 100%; max-width: 270px; margin: 0 auto !important; float: none !important; }
+  section.standard_card .grid_element > a { display: flex; flex-direction: column; flex: 1 1 auto; }
+  section.standard_card .grid_element .grid-date.sf-hidden { font-size: 10px; padding: 6px 8px; line-height: 1.25; }
+  section.standard_card .grid_element .information { padding: 10px 10px 12px; display: flex; flex-direction: column; flex: 1 1 auto; justify-content: flex-start; }
+  section.standard_card .grid_element .item_title { font-size: 13px; line-height: 1.2; }
+  section.standard_card .grid_element .details strong { font-size: 10.5px; line-height: 1.3; margin-bottom: 10px; }
+  section.standard_card .grid_element .dr-btn-ingressos { font-size: 12px !important; padding: 8px 12px !important; align-self: flex-start; }
+  #dr-home-banner .dr-slide img[src*="banner-topo"] { object-fit: contain !important; background: #000 !important; }
+}

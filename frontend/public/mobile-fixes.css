@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Mobile UX fixes — aplicado globalmente em todas as páginas do funil e home.
+   Loaded as the last <link> in <head>, so the !important wins against the
+   inline Bootstrap/legacy styles already present in each HTML file.
+   ========================================================================== */
+
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+/* ---- Tablets / iPad (768–1024px): Safari também dá zoom em inputs < 16px ---- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* ---- Mobile only (<=767px) ---- */
+@media (max-width: 767px) {
+
+  /* 1) iOS auto-zoom fix: inputs/select/textarea must be >= 16px to prevent
+        Safari from zooming in on focus. Also enforce tap-target min height. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    min-height: 44px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 2) Buttons: 44px tap target */
+  button,
+  .btn,
+  a.btn,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"] {
+    min-height: 44px !important;
+    font-size: 15px !important;
+  }
+
+  /* 2b) Exceções: elementos que são visualmente pequenos de propósito
+         (bolinhas do carrossel da home viravam "pílulas" de 44px). */
+  .dr-banner-dot {
+    min-height: 0 !important;
+    height: 9px !important;
+  }
+
+  /* 2d) /pix: cabeçalho azul com altura fixa cortava a 2ª linha do nome
+         do evento ("Rio Carnaval 2027 — Magia / Sem Fim"). */
+  .buy_details .header {
+    height: auto !important;
+    min-height: var(--account-header-height, 60px);
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  /* 3) Checkbox and radio bigger */
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+  }
+
+  /* 4) Labels alongside checkboxes should have breathing room */
+  label {
+    line-height: 1.45 !important;
+  }
+
+  /* 5) Fix Home footer horizontal overflow (Bootstrap -15px margins) */
+  .row.footer-pt,
+  .footer-pt .row,
+  .footer-pt,
+  .footer-tm .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .footer-pt a,
+  .footer-pt li {
+    padding: 10px 0 !important;
+    display: block !important;
+  }
+
+  /* 6) Headers of funnel pages: don't truncate title to "..." on mobile */
+  .event-title,
+  .nav-title,
+  h1.event,
+  .header .event {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 6b) Barra azul do topo do funil (.order-top): título do evento era
+         cortado em "Rio Carnaval 2027 — ..." (nowrap + max-width 60%).
+         No celular deixa quebrar em até 2 linhas e a altura se ajustar. */
+  .order-top {
+    height: auto !important;
+    min-height: var(--order-top-height, 64px);
+    padding: 10px 16px !important;
+    gap: 10px;
+  }
+  .order-top .order-detail {
+    max-width: none !important;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .order-top .order-detail .info h1 {
+    white-space: normal !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 7) Timer / countdown line: wrap below title instead of overflowing */
+  .expire,
+  .countdown,
+  .reserve-timer,
+  [class*="expira"] {
+    display: block !important;
+    margin-top: 4px !important;
+    font-size: 13px !important;
+  }
+
+  /* 7b) "A reserva expira em mm:ss" (pagamento-cartao) estourava a tela em
+         aparelhos estreitos (Galaxy Fold 280px): deixa quebrar linha. */
+  .order-reserve {
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+    max-width: 100% !important;
+  }
+  .order-reserve span,
+  .order-reserve .info-time {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* 8) Opt-in checkbox row on /pagamento-final: give proper tap room */
+  #optin,
+  input[name="optin"] {
+    width: 22px !important;
+    height: 22px !important;
+    margin-right: 10px !important;
+  }
+
+  /* 9) Prevent fixed bottom bars from covering the last content item.
+         The camarote pages already add 160px; make sure funnel pages leave
+         room for any sticky CTA. */
+  .container,
+  main,
+  .page-content {
+    padding-bottom: 24px !important;
+  }
+
+  /* 10) Images never force horizontal scroll */
+  img, iframe, video, svg {
+    max-width: 100% !important;
+    height: auto;
+  }
+
+  /* 11) Clip the home swiper/carousel overflow without disabling scroll inside */
+  .swiper,
+  .swiper-wrapper,
+  .carousel,
+  .block_slider,
+  .carousel-inner,
+  [class*="swiper-container"] {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+}
+
+/* 12) "Resumo da seleção" / total no funil: vira parte da página, logo abaixo
+       do botão Continuar (antes era um cartão flutuante com sombra). */
+@media (max-width: 767px) {
+  .checkout-process .checkout-resume,
+  #checkout-resume {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+  }
+  .checkout-process .checkout-resume .buy-resume,
+  #checkout-resume .buy-resume {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+  #checkout-resume .resume-footer .resume-total,
+  .checkout-resume .buy-resume .resume-total {
+    padding: 14px 16px !important;
+    border-top: 0 !important;
+  }
+  #checkoutCart, .cart { display: block !important; height: auto !important; min-height: 0 !important; padding: 12px 14px 28px !important; }
+  .checkout-process { padding: 0 !important; width: 100% !important; }
+  .main_content { padding-bottom: 0 !important; }
+  main#container { padding-bottom: 0 !important; background: #e8ecf2 !important; }
+  .options-cart { margin: 0 !important; padding: 12px 14px !important; border-radius: 8px 8px 0 0 !important; }
+  .options-cart + #checkout-resume, #checkout-resume { border-radius: 0 0 8px 8px !important; overflow: hidden !important; }
+  #checkout-resume .buy-resume, #checkout-resume .resume-footer { border-radius: 0 0 8px 8px !important; }
+}
+
+/* 13) /identificacao — opções de entrega compactas: ícone + título + "Grátis"
+       na primeira linha e a descrição ocupando a largura toda abaixo. */
+@media (max-width: 767px) {
+  ul.checkout-options li.delivery-select {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) auto !important;
+    grid-template-areas: "icon title value" "desc desc desc" !important;
+    align-items: center !important;
+    column-gap: 12px !important;
+    row-gap: 8px !important;
+    padding: 14px 14px 16px !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  li.delivery-select .option-icon {
+    grid-area: icon !important;
+    width: 40px !important; height: 40px !important;
+    margin: 0 !important; padding: 0 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+  }
+  li.delivery-select .option-icon img { width: 40px !important; height: 40px !important; object-fit: contain !important; }
+  li.delivery-select .option-info { display: contents !important; }
+  li.delivery-select .option-info h2 {
+    grid-area: title !important;
+    margin: 0 !important; padding: 0 !important;
+    font-size: 15px !important; line-height: 1.3 !important; font-weight: 700 !important; text-align: left !important;
+  }
+  li.delivery-select .option-info p {
+    grid-area: desc !important;
+    margin: 0 !important; padding: 0 !important;
+    font-size: 13px !important; line-height: 1.45 !important; text-align: left !important;
+  }
+  li.delivery-select .option-value {
+    grid-area: value !important;
+    margin: 0 !important; padding: 0 !important;
+    width: auto !important; text-align: right !important; white-space: nowrap !important;
+    font-size: 13px !important; font-weight: 700 !important;
+  }
+}
+
+/* 14) /pagamento-final — checkbox de opt-in: caixinha à esquerda e texto
+       ocupando toda a largura restante (antes o recuo deixava o texto estreito). */
+@media (max-width: 767px) {
+  .resume-actions { padding: 6px 16px 16px !important; }
+  .buy-resume .resume-footer .resume-actions .checkbox,
+  .resume-actions .checkbox {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    margin: 4px 0 16px !important;
+  }
+  .resume-actions .checkbox input[type=checkbox],
+  .resume-actions .checkbox #optin {
+    float: none !important;
+    margin: 2px 0 0 !important;
+    flex: 0 0 20px !important;
+  }
+  .resume-actions .checkbox label {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    color: #444 !important;
+  }
+  .resume-actions .checkbox label::before,
+  .resume-actions .checkbox label::after { display: none !important; }
+  .billing-adress { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* 15) Container de resumo vazio (ex.: /pagamento-final) não deve deixar uma faixa branca sobre o rodapé */
+@media (max-width: 767px) {
+  #checkout-resume:not(:has(*)),
+  #checkout-resume[style*="display:none"] { display: none !important; }
+}
+
+/* 16) /pagamento-cartao — cartões PIX / Cartão mais compactos no celular */
+@media (max-width: 767px) {
+  ul.checkout-options li.payment_method {
+    display: block !important;
+    padding: 12px 14px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin-bottom: 8px !important;
+  }
+  li.payment_method .option-icon,
+  li.payment_method .option-value { display: none !important; }
+  li.payment_method .option-info { padding: 0 !important; margin: 0 !important; width: 100% !important; }
+  ul.checkout-options li.payment_method .option-info h2 {
+    font-size: 16px !important; line-height: 1.25 !important; font-weight: 700 !important;
+    margin: 0 0 6px !important; padding: 0 !important;
+  }
+  li.payment_method .option-info h2 i.fa-credit-card { font-size: 15px !important; margin-left: 6px !important; }
+  ul.checkout-options li.payment_method .option-info p {
+    font-size: 12.5px !important; line-height: 1.4 !important; margin: 6px 0 0 !important; padding: 0 !important;
+  }
+  li.payment_method .option-info p:empty { display: none !important; }
+  li.payment_method .dr-pix-badge,
+  li.payment_method .dr-unavailable-badge {
+    font-size: 11.5px !important; padding: 3px 9px !important; line-height: 1.3 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  ul.checkout-options { margin-bottom: 12px !important; }
+}
+
+/* 17) Home — cards de ingressos/camarotes: botão "INGRESSOS" sempre alinhado no rodapé do card,
+       mesmo quando o título de um card quebra em 2 linhas e o do vizinho em 1. */
+@media (max-width: 767px) {
+  .events_grid .grid_element { align-self: stretch !important; height: auto !important; }
+  .events_grid .grid_element,
+  .events_grid .grid_element > a { display: flex !important; flex-direction: column !important; }
+  .events_grid .grid_element > a { flex: 1 1 auto !important; }
+  .events_grid .grid_element .information { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; }
+  .events_grid .grid_element .information .details { margin-bottom: 12px; }
+  .events_grid .grid_element .grid_link { margin-top: auto !important; align-self: flex-start !important; }
+}

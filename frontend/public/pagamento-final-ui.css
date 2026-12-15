@@ -1,0 +1,33 @@
+/* pagamento-final — aproveitar a largura da tela no celular */
+@media (max-width: 767px) {
+  html body .checkout-process { padding: 0 6px !important; width: 100% !important; }
+  html body .buy-resume { border-radius: 6px !important; }
+  html body .buy-resume .resume-header { padding: 14px 12px !important; }
+  html body .buy-resume .resume-body { padding: 4px 12px !important; }
+  html body .buy-resume .resume-footer .resume-total { padding: 12px 12px !important; }
+  html body .billing-adress { padding-left: 12px !important; padding-right: 12px !important; }
+  html body .buy-resume .resume-footer .resume-actions { padding: 8px 12px 14px !important; }
+  html body .buy-resume .resume-footer .resume-actions .checkbox {
+    display: flex !important; align-items: flex-start !important; gap: 10px !important;
+    margin: 4px 0 14px !important; padding: 0 !important; height: auto !important; min-height: 0 !important;
+    background: transparent !important; border: 0 !important; border-radius: 0; overflow: visible !important;
+  }
+  html body .buy-resume .resume-footer .resume-actions .checkbox #optin {
+    position: static !important; float: none !important; flex: 0 0 18px !important;
+    width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important;
+    margin: 1px 0 0 0 !important; padding: 0 !important; accent-color: #024DDF; cursor: pointer;
+  }
+  html body .buy-resume .resume-footer .resume-actions .checkbox label[for="optin"] {
+    display: block !important; flex: 1 1 0 !important; min-width: 0 !important; width: auto !important;
+    margin: 0 !important; padding: 0 !important; font-size: 12.5px !important; line-height: 1.5 !important;
+    font-weight: 400 !important; color: #4a5160 !important; text-align: left !important; cursor: pointer;
+  }
+}
+@media (max-width: 767px) {
+  html body #checkoutCart { padding-left: 6px !important; padding-right: 6px !important; }
+  html body .checkout-process { padding: 0 !important; }
+  html body .buy-resume.resume_details { padding-left: 0 !important; padding-right: 0 !important; }
+  html body .buy-resume .resume-footer { padding-left: 0 !important; padding-right: 0 !important; }
+  html body .buy-resume .resume-footer .resume-actions { padding: 8px 12px 14px !important; }
+  html body .buy-resume .resume-footer .resume-actions .btn { padding-left: 0 !important; padding-right: 0 !important; }
+}

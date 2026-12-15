@@ -1,0 +1,5 @@
+/* Afasta o rodapé: só aparece ao rolar a página */
+html body main#container .cart { min-height: 100vh !important; padding-bottom: 120px !important; justify-content: flex-start !important; }
+@media (max-width: 767px) {
+  html body main#container .cart { padding-bottom: 150px !important; }
+}
