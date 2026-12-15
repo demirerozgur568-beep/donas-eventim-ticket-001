@@ -312,3 +312,10 @@ Trazer o projeto do GitHub (`marcelocadima05-stack/donas-rock`) e manter o funil
 ## Reimportação (12/Dez/2026)
 - Projeto reimportado de `marcelocadima05-stack/envio-email-app`. Recriados backend/.env e frontend/.env (APP_PUBLIC_URL/REACT_APP_BACKEND_URL = preview 906fab43...), WEBHOOK_CRON_SECRET adicionado, EMERGENT_EMAIL_KEY via integration_expert (temporária). pip + yarn reinstalados; banco reseedado (32 eventos + 8 venues). Backend/frontend RUNNING; login painel, /api/events e envio de e-mail validados.
 - Pendência: usuário adicionará a chave Resend própria (tela Configuração de E-mail no painel admin).
+
+## Página ALANIS MORISSETTE + funil de compra (15/Dez/2026)
+- `/event/alanis-morissette` (`pages/Alanis.jsx`, iframe `/alanis.html`): página Eventim enviada pelo usuário, sanitizada (sem scripts/iframes externos, links neutralizados), com box "Ingressos" (6 setores, preços já com taxas) e botão "Comprar ingressos".
+- `/event/alanis-morissette/ingressos` (`pages/AlanisIngressos.jsx`, `CamaroteLayout` accordion): 12 ingressos (inteira / meia = 50%): Pista Premium Itaú Personnalité, Hot Seat Leste/Oeste 1294; Cadeira Inferior 904; Pista 774; Cadeira Superior 644 (taxa 0, valores all-in fornecidos pelo usuário, aproximados). Carrinho global → /checkout → funil PIX existente.
+- Home: clique no card ALANIS leva à página. Backend: label de visita, canonical path, `site_events` seed e `_order_event_slug` para "alanis".
+- Assets em `/public/alanis/` (banner.jpg, mapa.jpg, itau.png). Testado: iteration_2.json (backend 10/10, frontend OK).
+- Pendente: valores exatos oficiais (usuário disse que fecham na venda geral); e-mail real e PIX não re-testados nesta etapa.
