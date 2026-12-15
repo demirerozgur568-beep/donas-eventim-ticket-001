@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { CalendarDays, MapPin, Minus, Plus, Tag, ChevronLeft, ChevronDown } from "lucide-react";
 import { useCart } from "../context/CartContext";
 
@@ -114,7 +114,11 @@ const css = `
 
 export default function AlanisIngressos() {
   const { items, getVenueItems, setVenueItems } = useCart();
-  const [openKey, setOpenKey] = useState(null);
+  const [params] = useSearchParams();
+  const [openKey, setOpenKey] = useState(() => {
+    const k = params.get("setor");
+    return SECTORS.some((x) => x.key === k) ? k : null;
+  });
 
   const [qty, setQty] = useState(() => {
     const existing = {};
