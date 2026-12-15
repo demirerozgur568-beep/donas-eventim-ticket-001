@@ -336,7 +336,7 @@ Av. Francisco Matarazzo, 1705 - Água Branca, 05001200 São Paulo
 </div>
 </div>
 <div class=info-accordion-content style=display:none>
-<p class="paragraph external-content"></p>
+<p class="paragraph external-content">Situado entre os bairros de Perdizes e da Água Branca, os mais alviverdes da cidade, o Nubank Parque fica próxima à Estação Palmeiras Barra Funda do Metrô, à Estação de trem Água Branca, e a diversas linhas de ônibus, que somam mais de 50 itinerários diferentes. Para facilitar a vida de quem se locomove de carro, além do estacionamento do Nubank Parque com capacidade para 1.500 carros, os shopping centers que ficam nas cercanias oferecem juntos vagas para mais 4.800 veículos. O fluxo de carros em dias de jogos e grandes eventos é facilitado, já que o Nubank Parque possui fácil acesso às Marginais do Pinheiros, Tietê e diferentes rodovias.</p>
 </div>
 </div>
 <div class="info-accordion-section theme-element-border js-accordion-slide">
@@ -351,7 +351,7 @@ Av. Francisco Matarazzo, 1705 - Água Branca, 05001200 São Paulo
 </div>
 </div>
 <div class=info-accordion-content style=display:none>
-<p class="paragraph external-content"></p>
+<p class="paragraph external-content">O estacionamento do Nubank Parque tem capacidade para 1.500 carros, os shopping centers que ficam nas cercanias oferecem juntos vagas para mais 4.800 veículos. O fluxo de carros em dias de jogos e grandes eventos é facilitado, já que o Nubank Parque possui fácil acesso às Marginais do Pinheiros, Tietê e diferentes rodovias.</p>
 </div>
 </div>
 </div>
@@ -656,6 +656,13 @@ PT
 <style>div.cmpwrapper,div#cmpwrapper.cmpwrapper{display:block!important}</style><div style=display:none></div><script>
 (function(){
   function go(p){try{window.top.location.href=p;}catch(e){window.location.href=p;}}
+  document.querySelectorAll('.venue-information-accordion .info-accordion-item').forEach(function(t){
+    t.addEventListener('click',function(){
+      var c=t.parentNode.querySelector('.info-accordion-content');var open=c.style.display!=='none';
+      c.style.display=open?'none':'block';t.setAttribute('aria-expanded',open?'false':'true');
+      var i=t.querySelector('.info-accordion-icon i');if(i){i.className='icon '+(open?'icon-expand-less':'icon-expand-more');}
+    });
+  });
   var b=document.getElementById('alanis-buy'); if(b) b.addEventListener('click',function(e){e.preventDefault();go('/event/alanis-morissette/ingressos');});
   document.querySelectorAll('.searchheader-logo a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go('/');});});
   document.querySelectorAll('.breadcrumbs-link').forEach(function(a){if(/breadcrumb-home/.test(a.getAttribute('data-qa')||''))a.addEventListener('click',function(e){e.preventDefault();go('/');});});

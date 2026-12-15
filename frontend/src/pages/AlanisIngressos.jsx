@@ -51,7 +51,7 @@ const css = `
 .al-head-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .al-head a{color:#fff;text-decoration:none}
 .al-back{display:inline-flex;align-items:center;gap:4px;font-size:14px;opacity:.9}
-.al-hero{background:#263a52 center/cover no-repeat;aspect-ratio:1240/480;max-height:480px;width:100%}
+.al-hero{background:#263a52 center/cover no-repeat;aspect-ratio:1240/480;width:100%;max-width:1240px;margin:0 auto}.al-herobg{background:#263a52}
 .al-wrap{max-width:1180px;margin:0 auto;padding:0 24px 170px}
 .al-title{padding:28px 0 8px}
 .al-title h1{margin:0;font-size:30px;font-weight:800;letter-spacing:.2px}
@@ -67,7 +67,7 @@ const css = `
 .al-sec-from b{color:#1b2238;font-size:15px}
 .al-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #eceef3}
 .al-row:last-child{border-bottom:0}
-.al-kind{display:flex;align-items:center;gap:8px;font-size:15px;color:#4b5565;text-transform:uppercase;letter-spacing:.2px}
+.al-kind{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px;color:#4b5565;text-transform:uppercase;letter-spacing:.2px}
 .al-row.is-inteira .al-kind{color:#1b2238;font-weight:700}
 .al-right{display:flex;align-items:center;gap:22px}
 .al-price{font-size:15px;font-weight:800;min-width:96px;text-align:right}
@@ -169,12 +169,12 @@ export default function AlanisIngressos() {
       <style>{css}</style>
       <header className="al-head">
         <div className="al-head-in">
-          <Link to="/" data-testid="alanis-home-link"><img src="/alanis/eventim-logo.svg" alt="Eventim" height={34} style={{ display: "block" }} /></Link>
+          <Link to="/" data-testid="alanis-home-link"><img src="/alanis/eventim-logo.svg" alt="Eventim" style={{ display: "block", height: 44, width: 92 }} /></Link>
           <Link to="/event/alanis-morissette" className="al-back" data-testid="alanis-back-link"><ChevronLeft size={18} /> Voltar ao evento</Link>
         </div>
       </header>
 
-      <div className="al-hero" style={{ backgroundImage: 'url("/alanis/banner.jpg")' }} role="img" aria-label="Alanis Morissette 2027 — Thank U, Brasil" data-testid="alanis-hero" />
+      <div className="al-herobg"><div className="al-hero" style={{ backgroundImage: 'url("/alanis/banner.jpg")' }} role="img" aria-label="Alanis Morissette 2027 — Thank U, Brasil" data-testid="alanis-hero" /></div>
 
       <div className="al-wrap">
         <div className="al-title" data-testid="alanis-title">
@@ -204,7 +204,7 @@ export default function AlanisIngressos() {
                   const n = qty[id] || 0;
                   return (
                     <div key={id} className={`al-row${k.key === "inteira" ? " is-inteira" : ""}`} data-testid={`row-${id}`}>
-                      <div className="al-kind">{k.label}<Tag size={16} color="#ff9800" fill="#ff9800" aria-hidden /></div>
+                      <div className="al-kind">{k.label}<Tag size={16} color="#ff9800" fill="#ff9800" aria-hidden style={{ flexShrink: 0 }} /></div>
                       <div className="al-right">
                         <div className="al-price">{BRL(t.price)}</div>
                         <div className="al-step">

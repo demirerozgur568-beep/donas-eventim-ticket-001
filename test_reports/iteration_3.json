@@ -1,0 +1,32 @@
+{
+  "summary": "Tested the redesigned /event/alanis-morissette/ingressos page (AlanisIngressos.jsx) on desktop 1920x1080 and mobile 390x800, plus the full purchase funnel and the backend order. Working: the hero, all 6 sector cards (sector-<key>), 8 rows per card with row/inc/dec/qty testids, and every price (inteira 1294/1294/1294/904/774/644, meia at 50%, social at 80%, e.g. Pista 774,00 / 619,20 / 387,00). CartBar: hidden while empty; picking 2x Pista Inteira, 1x Pista Social, 1x Premium Meia Estudante and 1x Cadeira Sup Meia Jovem gives qty 5 and R$ 3.136,20 (correct). The max of 6 holds (7 clicks give 6 and + is disabled), decrement works, and minus is disabled at 0. The selection survives a reload (dr_cart). Continuar goes to /checkout with the right sector - ticket labels and total R$ 2.814,20. /pagamento -> /identificacao -> /dados -> /pagamento-final -> 'Confirme a reserva' creates a POST /api/orders order: total 2814.2 == sum(unit*qty), service_fee 0, event_title 'ALANIS MORISSETTE', 3 items. site-events counts it under alanis-morissette. The test order was deleted by id (DELETE 200, then GET 404). 'Voltar ao evento' goes to /event/alanis-morissette. The logo link's href '/' works when clicked from JS. Mobile: no horizontal overflow (scrollWidth 390), no rows overflow, steppers are 40x40. Regression: test_alanis_funnel.py passes 10/10. One real bug: the header Eventim logo shows at 0x0, so users cannot see or click it.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AlanisIngressos header logo", "issue": "The Eventim logo shows at 0x0 on both desktop and mobile. The image loads (naturalWidth 300, naturalHeight 144), but the header has no logo and the home link cannot be clicked (Playwright reports the element as hidden). Cause: eventim-logo.svg has only a viewBox, with no width/height. The img's height={34} attribute is overridden by the global preflight rule img{max-width:100%;height:auto}. Inside the shrink-to-fit flex child <a>, width therefore resolves to 0 and height follows at 0. Fix: set an explicit CSS size on the img, e.g. style={{display:'block',height:34,width:'auto'}} or width={71} height={34} plus CSS height:34px, or add width/height attributes to the SVG root.", "selector": "[data-testid='alanis-home-link'] img", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Alanis ingressos hero (desktop 1920)", "issues": ["max-height:480px with background-size:cover crops the bottom of the banner. The 'Nubank Parque' line of the artwork is cut off. Consider background-position center top, or contain, or removing the max-height."]},
+      {"screen": "Alanis ingressos mobile rows", "issues": ["The orange Tag icon shrinks on the long label 'Meia Jovem Baixa Renda' because the flex item shrinks. Add flex-shrink:0 on the icon. Cosmetic only."]},
+      {"screen": "Funnel pages", "issues": ["Checkout and the other funnel pages still use ticketmaster branding while the ingressos page uses Eventim. This is existing behaviour; noting it in case consistency matters."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_alanis_funnel.py", "/app/test_reports/pytest/alanis_iter3.xml"],
+  "action_items": [
+    "Fix the header logo size in AlanisIngressos.jsx so it is visible and clickable: set explicit CSS height and width:auto on the img, or add width/height to /alanis/eventim-logo.svg.",
+    "Optional: fix the hero banner crop and the Tag icon flex-shrink."
+  ],
+  "critical_code_review_comments": [
+    "The cart sets venueSlug 'camarote-alanis', so orders are stored with event_slug 'camarote-alanis', not 'alanis-morissette'. Attribution only works because _order_event_slug matches substrings. That works, but it is fragile.",
+    "sector_name in the order repeats the venue prefix for every item ('Nubank Parque — São Paulo · ...' x N). This is cosmetic in the admin view.",
+    "cartSignature is duplicated in AlanisIngressos.jsx and CartBar.jsx. It could be moved into a shared util."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "test_credentials": "Admin painel: donas / Seinao10@@ (POST /api/admin/login {username,password})",
+  "seed_data_creation": "One TEST_ order was created through the UI funnel (id 0296c68a-4920-47f1-8436-7105c22b7003, customer TEST_ALANIS TESTER, test_alanis@example.com). It was deleted by id via DELETE /api/admin/orders/{id}, and a follow-up GET returned 404. No other data was changed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The funnel runs: CartBar continue -> /checkout iframe (insurance-remove, cta-continuar-checkout) -> /pagamento (cta-eu-aceito) -> /identificacao (.delivery-select click) -> /dados (#firstName, #lastName, #email, #cpf 52998224725, #dob, #zipcode 01310100 via viacep, #neighborhood, #street, #number, cta-continuar-dados) -> /pagamento-final (cta-confirme-reserva). That last step creates the order and redirects to /pagamento-cartao. All funnel content is inside the first iframe. Order id is stored in localStorage dr_order_backend_id."
+}
