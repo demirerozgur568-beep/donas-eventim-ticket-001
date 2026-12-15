@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="44" time="4.526" timestamp="2026-12-15T22:26:43.842152+00:00" hostname="agent-env-aa042401-0bf0-434f-9ef9-ac4df929c600"><testcase classname="tests.test_ticketmaster_api.TestDestaquesEndpoint" name="test_get_destaques_returns_9" time="0.306"><failure message="AssertionError: Expected 9 destaques, got 10&#10;assert 10 == 9&#10; +  where 10 = len([{'venue': 'Estádio MorumBIS', 'title': 'BTS World Tour | Arirang - São Paulo', 'date': '28 de Novembro de 2026', 'ima...: 'Lenine - Tokio Marine Hall - 30/05/2026', 'date': '30 de Maio de 2026', 'image': '/destaques/lenine.jpg', ...}, ...])">self = &lt;test_ticketmaster_api.TestDestaquesEndpoint object at 0xfc02c3c5ccd0&gt;
+
+    def test_get_destaques_returns_9(self):
+        """GET /api/destaques should return 9 destaques"""
+        response = requests.get(f"{BASE_URL}/api/destaques")
+        assert response.status_code == 200
+        destaques = response.json()
+        assert isinstance(destaques, list)
+&gt;       assert len(destaques) == 9, f"Expected 9 destaques, got {len(destaques)}"
+E       AssertionError: Expected 9 destaques, got 10
+E       assert 10 == 9
+E        +  where 10 = len([{'venue': 'Estádio MorumBIS', 'title': 'BTS World Tour | Arirang - São Paulo', 'date': '28 de Novembro de 2026', 'ima...: 'Lenine - Tokio Marine Hall - 30/05/2026', 'date': '30 de Maio de 2026', 'image': '/destaques/lenine.jpg', ...}, ...])
+
+tests/test_ticketmaster_api.py:331: AssertionError</failure></testcase><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_bbb_experience_event" time="0.237" /><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_manti_wine_sessions_event" time="0.128" /><testcase classname="tests.test_ticketmaster_api.TestDestaquesEndpoint" name="test_destaques_correct_order" time="0.128"><failure message="AssertionError: Order mismatch: ['BTS World Tour | Arirang - São Paulo', 'Jackson Wang - São Paulo - 23/04/2026 - Venda Geral', 'La Lom | Queremos! - São Paulo - Venda Geral', 'Turnê Três Graças', 'Henry &amp; Klauss: Masters of Magic World Tour 2026', 'Lenine - Tokio Marine Hall - 30/05/2026', 'Nubya Garcia Queremos! - São Paulo', 'Rolex 6 Horas de São Paulo', 'Eagle-Eye Cherry - Tokio Marine Hall - 25/07/2026', 'SP2B - São Paulo Beyond Business']&#10;[+5 more lines; full report in element text]">self = &lt;test_ticketmaster_api.TestDestaquesEndpoint object at 0xfc02c3c5d350&gt;
+
+    def test_destaques_correct_order(self):
+        """Destaques should be in correct order matching original Ticketmaster print"""
+        response = requests.get(f"{BASE_URL}/api/destaques")
+        assert response.status_code == 200
+        destaques = response.json()
+        expected_titles = [
+            "Jackson Wang - São Paulo - 23/04/2026 - Venda Geral",
+            "La Lom | Queremos! - São Paulo - Venda Geral",
+            "Turnê Três Graças",
+            "Henry &amp; Klauss: Masters of Magic World Tour 2026",
+            "Lenine - Tokio Marine Hall - 30/05/2026",
+            "Nubya Garcia Queremos! - São Paulo",
+            "Rolex 6 Horas de São Paulo",
+            "Eagle-Eye Cherry - Tokio Marine Hall - 25/07/2026",
+            "SP2B - São Paulo Beyond Business"
+        ]
+        actual_titles = [d['title'] for d in destaques]
+&gt;       assert actual_titles == expected_titles, f"Order mismatch: {actual_titles}"
+E       AssertionError: Order mismatch: ['BTS World Tour | Arirang - São Paulo', 'Jackson Wang - São Paulo - 23/04/2026 - Venda Geral', 'La Lom | Queremos! - São Paulo - Venda Geral', 'Turnê Três Graças', 'Henry &amp; Klauss: Masters of Magic World Tour 2026', 'Lenine - Tokio Marine Hall - 30/05/2026', 'Nubya Garcia Queremos! - São Paulo', 'Rolex 6 Horas de São Paulo', 'Eagle-Eye Cherry - Tokio Marine Hall - 25/07/2026', 'SP2B - São Paulo Beyond Business']
+E       assert ['BTS World T...05/2026', ...] == ['Jackson Wan...o Paulo', ...]
+E         
+E         At index 0 diff: 'BTS World Tour | Arirang - São Paulo' != 'Jackson Wang - São Paulo - 23/04/2026 - Venda Geral'
+E         Left contains one more item: 'SP2B - São Paulo Beyond Business'
+E         Use -v to get more diff
+
+tests/test_ticketmaster_api.py:351: AssertionError</failure></testcase><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_nba_house_2026_event" time="0.139" /><testcase classname="tests.test_ticketmaster_api.TestDestaquesEndpoint" name="test_destaques_have_required_fields" time="0.121" /><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_sp_oktoberfest_2026_event" time="0.145" /><testcase classname="tests.test_ticketmaster_api.TestDestaquesEndpoint" name="test_destaques_images_start_with_destaques_path" time="0.150"><failure message="AssertionError: Image path should start with /destaques/: https://customer-assets.emergentagent.com/job_tudo-bem-19/artifacts/aj43n3r5_imgi_4_a83dd21d-fd6a-4caf-9a3f-8c634e8ecbc7-bts1920x720landing.gif&#10;assert False&#10; +  where False = &lt;built-in method startswith of str object at 0xfc02c3cbccf0&gt;('/destaques/')&#10;[+1 more line; full report in element text]">self = &lt;test_ticketmaster_api.TestDestaquesEndpoint object at 0xfc02c3c5e010&gt;
+
+    def test_destaques_images_start_with_destaques_path(self):
+        """All destaque images should start with /destaques/"""
+        response = requests.get(f"{BASE_URL}/api/destaques")
+        assert response.status_code == 200
+        destaques = response.json()
+        for dest in destaques:
+&gt;           assert dest['image'].startswith('/destaques/'), f"Image path should start with /destaques/: {dest['image']}"
+E           AssertionError: Image path should start with /destaques/: https://customer-assets.emergentagent.com/job_tudo-bem-19/artifacts/aj43n3r5_imgi_4_a83dd21d-fd6a-4caf-9a3f-8c634e8ecbc7-bts1920x720landing.gif
+E           assert False
+E            +  where False = &lt;built-in method startswith of str object at 0xfc02c3cbccf0&gt;('/destaques/')
+E            +    where &lt;built-in method startswith of str object at 0xfc02c3cbccf0&gt; = 'https://customer-assets.emergentagent.com/job_tudo-bem-19/artifacts/aj43n3r5_imgi_4_a83dd21d-fd6a-4caf-9a3f-8c634e8ecbc7-bts1920x720landing.gif'.startswith
+
+tests/test_ticketmaster_api.py:371: AssertionError</failure></testcase><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_toy_story_exposicao_event" time="0.145" /><testcase classname="tests.test_ticketmaster_api.TestDestaquesEndpoint" name="test_destaques_venues_correct" time="0.160"><failure message="AssertionError: Venue mismatch: ['Estádio MorumBIS', 'Suhai Music Hall', 'Casa Natura Musical', 'Vibra São Paulo', 'Teatro Villa Lobos', 'Tokio Marine Hall', 'Casa Natura Musical', 'Autódromo de Interlagos', 'Tokio Marine Hall', 'Parque Ibirapuera']&#10;assert ['Estádio Mor...ne Hall', ...] == ['Suhai Music...Musical', ...]&#10;  &#10;  At index 0 diff: 'Estádio MorumBIS' != 'Suhai Music Hall'&#10;  Left contains one more item: 'Parque Ibirapuera'&#10;  Use -v to get more diff">self = &lt;test_ticketmaster_api.TestDestaquesEndpoint object at 0xfc02c3c5e590&gt;
+
+    def test_destaques_venues_correct(self):
+        """Destaques should have correct venues matching original Ticketmaster"""
+        response = requests.get(f"{BASE_URL}/api/destaques")
+        assert response.status_code == 200
+        destaques = response.json()
+        expected_venues = [
+            "Suhai Music Hall",
+            "Casa Natura Musical",
+            "Vibra São Paulo",
+            "Teatro Villa Lobos",
+            "Tokio Marine Hall",
+            "Casa Natura Musical",
+            "Autódromo de Interlagos",
+            "Tokio Marine Hall",
+            "Parque Ibirapuera"
+        ]
+        actual_venues = [d['venue'] for d in destaques]
+&gt;       assert actual_venues == expected_venues, f"Venue mismatch: {actual_venues}"
+E       AssertionError: Venue mismatch: ['Estádio MorumBIS', 'Suhai Music Hall', 'Casa Natura Musical', 'Vibra São Paulo', 'Teatro Villa Lobos', 'Tokio Marine Hall', 'Casa Natura Musical', 'Autódromo de Interlagos', 'Tokio Marine Hall', 'Parque Ibirapuera']
+E       assert ['Estádio Mor...ne Hall', ...] == ['Suhai Music...Musical', ...]
+E         
+E         At index 0 diff: 'Estádio MorumBIS' != 'Suhai Music Hall'
+E         Left contains one more item: 'Parque Ibirapuera'
+E         Use -v to get more diff
+
+tests/test_ticketmaster_api.py:391: AssertionError</failure></testcase><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_roda_rico_event" time="0.118" /><testcase classname="tests.test_ticketmaster_api.TestDestaquesEndpoint" name="test_destaques_slugs_present" time="0.119"><failure message="AssertionError: Slug mismatch: ['bts-world-tour-arirang', 'jackson-wang-sp', 'la-lom-sp', 'turne-tres-gracas', 'henry-klauss-masters-of-magic', 'lenine-tokio-marine', 'nubya-garcia-sp', 'rolex-6-horas-sp', 'eagle-eye-cherry-sp', 'sp2b-ibirapuera']&#10;assert ['bts-world-t...-marine', ...] == ['jackson-wan...rcia-sp', ...]&#10;  &#10;  At index 0 diff: 'bts-world-tour-arirang' != 'jackson-wang-sp'&#10;  Left contains one more item: 'sp2b-ibirapuera'&#10;  Use -v to get more diff">self = &lt;test_ticketmaster_api.TestDestaquesEndpoint object at 0xfc02c3c71850&gt;
+
+    def test_destaques_slugs_present(self):
+        """All destaques should have slugs for navigation"""
+        response = requests.get(f"{BASE_URL}/api/destaques")
+        assert response.status_code == 200
+        destaques = response.json()
+        expected_slugs = [
+            "jackson-wang-sp", "la-lom-sp", "turne-tres-gracas",
+            "henry-klauss-masters-of-magic", "lenine-tokio-marine",
+            "nubya-garcia-sp", "rolex-6-horas-sp", "eagle-eye-cherry-sp",
+            "sp2b-ibirapuera"
+        ]
+        actual_slugs = [d['slug'] for d in destaques]
+&gt;       assert actual_slugs == expected_slugs, f"Slug mismatch: {actual_slugs}"
+E       AssertionError: Slug mismatch: ['bts-world-tour-arirang', 'jackson-wang-sp', 'la-lom-sp', 'turne-tres-gracas', 'henry-klauss-masters-of-magic', 'lenine-tokio-marine', 'nubya-garcia-sp', 'rolex-6-horas-sp', 'eagle-eye-cherry-sp', 'sp2b-ibirapuera']
+E       assert ['bts-world-t...-marine', ...] == ['jackson-wan...rcia-sp', ...]
+E         
+E         At index 0 diff: 'bts-world-tour-arirang' != 'jackson-wang-sp'
+E         Left contains one more item: 'sp2b-ibirapuera'
+E         Use -v to get more diff
+
+tests/test_ticketmaster_api.py:406: AssertionError</failure></testcase><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_sampa_sky_event" time="0.136" /><testcase classname="tests.test_ticketmaster_api.TestExperiencesEndpoint" name="test_get_experiences_returns_10" time="0.129" /><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_college_football_event" time="0.129" /><testcase classname="tests.test_ticketmaster_api.TestExperiencesEndpoint" name="test_experiences_correct_order" time="0.146"><failure message="AssertionError: Order mismatch: ['BTS World Tour | Arirang', 'BBB Experience', 'Manti Wine Sessions', 'NBA House 2026', 'São Paulo Oktoberfest 2026', 'Toy Story Ao Infinito e Além: A Exposição', 'Sampa Sky', 'College Football', 'UTS Rio 2026', 'Casa Warner']&#10;assert ['BTS World T...posição', ...] == ['BBB Experie...da Rico', ...]&#10;  &#10;  At index 0 diff: 'BTS World Tour | Arirang' != 'BBB Experience'&#10;  Use -v to get more diff">self = &lt;test_ticketmaster_api.TestExperiencesEndpoint object at 0xfc02c3c79390&gt;
+
+    def test_experiences_correct_order(self):
+        """Experiences should be in correct order: BBB, Manti, NBA, Oktoberfest, Toy Story, Roda Rico, Sampa Sky, College Football, UTS Rio, Casa Warner"""
+        response = requests.get(f"{BASE_URL}/api/experiences")
+        assert response.status_code == 200
+        experiences = response.json()
+        expected_titles = [
+            "BBB Experience",
+            "Manti Wine Sessions",
+            "NBA House 2026",
+            "São Paulo Oktoberfest 2026",
+            "Toy Story Ao Infinito e Além: A Exposição",
+            "Roda Rico",
+            "Sampa Sky",
+            "College Football",
+            "UTS Rio 2026",
+            "Casa Warner"
+        ]
+        actual_titles = [e['title'] for e in experiences]
+&gt;       assert actual_titles == expected_titles, f"Order mismatch: {actual_titles}"
+E       AssertionError: Order mismatch: ['BTS World Tour | Arirang', 'BBB Experience', 'Manti Wine Sessions', 'NBA House 2026', 'São Paulo Oktoberfest 2026', 'Toy Story Ao Infinito e Além: A Exposição', 'Sampa Sky', 'College Football', 'UTS Rio 2026', 'Casa Warner']
+E       assert ['BTS World T...posição', ...] == ['BBB Experie...da Rico', ...]
+E         
+E         At index 0 diff: 'BTS World Tour | Arirang' != 'BBB Experience'
+E         Use -v to get more diff
+
+tests/test_ticketmaster_api.py:54: AssertionError</failure></testcase><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_uts_rio_event" time="0.223" /><testcase classname="tests.test_ticketmaster_api.TestExperiencesEndpoint" name="test_experiences_have_required_fields" time="0.133" /><testcase classname="tests.test_ticketmaster_api.TestExperienceEventPages" name="test_casa_warner_event" time="0.145" /><testcase classname="tests.test_ticketmaster_api.TestExperiencesEndpoint" name="test_experiences_images_start_with_experiences_path" time="0.131"><failure message="AssertionError: Image path should start with /experiences/: https://customer-assets.emergentagent.com/job_tudo-bem-19/artifacts/aj43n3r5_imgi_4_a83dd21d-fd6a-4caf-9a3f-8c634e8ecbc7-bts1920x720landing.gif&#10;assert False&#10; +  where False = &lt;built-in method startswith of str object at 0xfc02c3cbd530&gt;('/experiences/')&#10;[+1 more line; full report in element text]">self = &lt;test_ticketmaster_api.TestExperiencesEndpoint object at 0xfc02c3c7a010&gt;
+
+    def test_experiences_images_start_with_experiences_path(self):
+        """All experience images should start with /experiences/"""
+        response = requests.get(f"{BASE_URL}/api/experiences")
+        assert response.status_code == 200
+        experiences = response.json()
+        for exp in experiences:
+&gt;           assert exp['image'].startswith('/experiences/'), f"Image path should start with /experiences/: {exp['image']}"
+E           AssertionError: Image path should start with /experiences/: https://customer-assets.emergentagent.com/job_tudo-bem-19/artifacts/aj43n3r5_imgi_4_a83dd21d-fd6a-4caf-9a3f-8c634e8ecbc7-bts1920x720landing.gif
+E           assert False
+E            +  where False = &lt;built-in method startswith of str object at 0xfc02c3cbd530&gt;('/experiences/')
+E            +    where &lt;built-in method startswith of str object at 0xfc02c3cbd530&gt; = 'https://customer-assets.emergentagent.com/job_tudo-bem-19/artifacts/aj43n3r5_imgi_4_a83dd21d-fd6a-4caf-9a3f-8c634e8ecbc7-bts1920x720landing.gif'.startswith
+
+tests/test_ticketmaster_api.py:74: AssertionError</failure></testcase><testcase classname="tests.test_ticketmaster_api.TestEventsEndpoint" name="test_get_all_events_returns_many" time="0.149" /><testcase classname="tests.test_ticketmaster_api.TestExperiencesEndpoint" name="test_experiences_slugs_match_events" time="0.134"><failure message="AssertionError: Slug mismatch: ['bts-world-tour-arirang', 'bbb-experience', 'manti-wine-sessions', 'nba-house-2026', 'sp-oktoberfest-2026', 'toy-story-exposicao', 'sampa-sky', 'college-football', 'uts-rio', 'casa-warner']&#10;assert ['bts-world-t...posicao', ...] == ['bbb-experie...da-rico', ...]&#10;  &#10;  At index 0 diff: 'bts-world-tour-arirang' != 'bbb-experience'&#10;  Use -v to get more diff">self = &lt;test_ticketmaster_api.TestExperiencesEndpoint object at 0xfc02c3c7bd50&gt;
+
+    def test_experiences_slugs_match_events(self):
+        """All experience slugs should correspond to existing events"""
+        response = requests.get(f"{BASE_URL}/api/experiences")
+        assert response.status_code == 200
+        experiences = response.json()
+        expected_slugs = [
+            "bbb-experience", "manti-wine-sessions", "nba-house-2026",
+            "sp-oktoberfest-2026", "toy-story-exposicao", "roda-rico",
+            "sampa-sky", "college-football", "uts-rio", "casa-warner"
+        ]
+        actual_slugs = [e['slug'] for e in experiences]
+&gt;       assert actual_slugs == expected_slugs, f"Slug mismatch: {actual_slugs}"
+E       AssertionError: Slug mismatch: ['bts-world-tour-arirang', 'bbb-experience', 'manti-wine-sessions', 'nba-house-2026', 'sp-oktoberfest-2026', 'toy-story-exposicao', 'sampa-sky', 'college-football', 'uts-rio', 'casa-warner']
+E       assert ['bts-world-t...posicao', ...] == ['bbb-experie...da-rico', ...]
+E         
+E         At index 0 diff: 'bts-world-tour-arirang' != 'bbb-experience'
+E         Use -v to get more diff
+
+tests/test_ticketmaster_api.py:88: AssertionError</failure></testcase><testcase classname="tests.test_ticketmaster_api.TestEventsEndpoint" name="test_events_have_required_fields" time="0.130" /><testcase classname="tests.test_ticketmaster_api.TestEventsEndpoint" name="test_get_featured_events" time="0.125" /><testcase classname="tests.test_alanis_funnel.TestOrderFunnel" name="test_create_alanis_order_totals" time="0.415" /><testcase classname="tests.test_ticketmaster_api.TestEventsEndpoint" name="test_filter_by_category_show" time="0.118" /><testcase classname="tests.test_ticketmaster_api.TestEventsEndpoint" name="test_search_bts" time="0.136" /><testcase classname="tests.test_alanis_funnel.TestOrderFunnel" name="test_order_counted_under_alanis" time="0.386" /><testcase classname="tests.test_ticketmaster_api.TestCarouselEndpoint" name="test_get_carousel_returns_16_slides" time="0.143" /><testcase classname="tests.test_ticketmaster_api.TestCarouselEndpoint" name="test_carousel_bts_is_first" time="0.124" /><testcase classname="tests.test_ticketmaster_api.TestCarouselEndpoint" name="test_carousel_slides_have_required_fields" time="0.140" /><testcase classname="tests.test_alanis_funnel.TestOrderFunnel" name="test_order_requires_identifier" time="0.063" /><testcase classname="tests.test_alanis_funnel.TestAdminLogin" name="test_login_success" time="0.067" /><testcase classname="tests.test_alanis_funnel.TestAdminLogin" name="test_login_bad_password" time="0.068" /><testcase classname="tests.test_alanis_funnel.TestVisits" name="test_alanis_visit_counted" time="0.316" /><testcase classname="tests.test_alanis_funnel.TestSiteEvents" name="test_alanis_listed_with_stats" time="0.321" /><testcase classname="tests.test_alanis_funnel.TestSiteEvents" name="test_requires_auth" time="0.088" /><testcase classname="tests.test_ticketmaster_api.TestVenuesEndpoint" name="test_get_all_venues_returns_8" time="0.117" /><testcase classname="tests.test_alanis_funnel.TestVisits" name="test_alanis_html_alias_accepted" time="0.413" /><testcase classname="tests.test_ticketmaster_api.TestVenuesEndpoint" name="test_venues_have_required_fields" time="0.200" /><testcase classname="tests.test_ticketmaster_api.TestEventDetailEndpoint" name="test_get_event_by_slug_the_weeknd" time="0.128" /><testcase classname="tests.test_alanis_funnel.TestRegression" name="test_other_site_events_present" time="0.325" /><testcase classname="tests.test_ticketmaster_api.TestEventDetailEndpoint" name="test_get_nonexistent_event_returns_404" time="0.140" /><testcase classname="tests.test_ticketmaster_api.TestHealthAndRoot" name="test_api_root" time="0.141" /></testsuite></testsuites>
