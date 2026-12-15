@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, MapPin, Minus, Plus, Tag, ChevronLeft } from "lucide-react";
+import { CalendarDays, MapPin, Minus, Plus, Tag, ChevronLeft, ChevronDown } from "lucide-react";
 import { useCart } from "../context/CartContext";
 
 const BRL = (n) => "R$ " + Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -59,11 +59,19 @@ const css = `
 .al-meta span{display:inline-flex;align-items:center;gap:8px}
 .al-h2{font-size:20px;font-weight:800;margin:30px 0 4px}
 .al-sub{font-size:14px;color:#5b6475;margin:0 0 18px}
-.al-card{background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(20,30,60,.08);padding:26px 28px;margin-bottom:18px;display:grid;grid-template-columns:260px 1fr;gap:28px;border-left:6px solid var(--c)}
+.al-card{background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(20,30,60,.08);padding:0;margin-bottom:12px;border-left:6px solid var(--c);overflow:hidden}
+.al-head-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:transparent;border:0;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+.al-head-btn:hover{background:#fafbfd}
+.al-head-side{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.al-badge{background:#fff4d6;color:#8a5a00;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px}
+.al-chev{transition:transform .2s ease;color:#5b6475}
+.is-open .al-chev{transform:rotate(180deg)}
+.al-rows{padding:4px 24px 14px;border-top:1px solid #eceef3;animation:al-down .18s ease}
+@keyframes al-down{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .al-card.has-qty{box-shadow:0 0 0 2px #ffb400,0 4px 14px rgba(255,180,0,.18)}
 .al-sec-name{font-size:19px;font-weight:800;line-height:1.25;text-transform:uppercase}
-.al-sec-desc{font-size:13px;color:#667085;margin-top:8px;line-height:1.5}
-.al-sec-from{font-size:12.5px;color:#667085;margin-top:12px}
+.al-sec-desc{font-size:13px;color:#667085;margin-top:6px;line-height:1.5}
+.al-sec-from{font-size:12.5px;color:#667085}
 .al-sec-from b{color:#1b2238;font-size:15px}
 .al-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #eceef3}
 .al-row:last-child{border-bottom:0}
@@ -86,7 +94,10 @@ const css = `
 .al-info h3{margin:0 0 10px;font-size:17px}
 .al-info p{margin:0 0 12px;font-size:14px;line-height:1.6;color:#4b5565}
 @media (max-width:860px){
-  .al-card{grid-template-columns:1fr;gap:10px;padding:20px 16px}
+  .al-head-btn{padding:16px 14px;flex-wrap:wrap}
+  .al-head-txt{flex:1 1 100%}
+  .al-head-side{flex:1 1 100%;justify-content:space-between}
+  .al-rows{padding:2px 14px 10px}
   .al-info{grid-template-columns:1fr}
   .al-title h1{font-size:24px}
   .al-wrap{padding:0 14px 170px}
@@ -104,6 +115,7 @@ const css = `
 
 export default function AlanisIngressos() {
   const { items, getVenueItems, setVenueItems } = useCart();
+  const [openKey, setOpenKey] = useState(null);
 
   const [qty, setQty] = useState(() => {
     const existing = {};
@@ -189,34 +201,43 @@ export default function AlanisIngressos() {
         <p className="al-sub">Valores já incluem taxas. Até {MAX_QTY} ingressos de cada tipo por compra.</p>
 
         {SECTORS.map((s) => {
-          const hasQty = TICKETS.some((t) => t.sector === s.name && (qty[t.id] || 0) > 0);
+          const selected = TICKETS.filter((t) => t.sector === s.name).reduce((n, t) => n + (qty[t.id] || 0), 0);
+          const open = openKey === s.key;
           return (
-            <section key={s.key} className={`al-card${hasQty ? " has-qty" : ""}`} style={{ "--c": s.color }} data-testid={`sector-${s.key}`}>
-              <div>
-                <div className="al-sec-name">{s.name}</div>
-                <div className="al-sec-desc">{s.desc}</div>
-                <div className="al-sec-from">Inteira <b>{BRL(s.price)}</b></div>
-              </div>
-              <div>
-                {KINDS.map((k) => {
-                  const id = `alanis-${s.key}-${k.key}`;
-                  const t = TICKETS.find((x) => x.id === id);
-                  const n = qty[id] || 0;
-                  return (
-                    <div key={id} className={`al-row${k.key === "inteira" ? " is-inteira" : ""}`} data-testid={`row-${id}`}>
-                      <div className="al-kind">{k.label}<Tag size={16} color="#ff9800" fill="#ff9800" aria-hidden style={{ flexShrink: 0 }} /></div>
-                      <div className="al-right">
-                        <div className="al-price">{BRL(t.price)}</div>
-                        <div className="al-step">
-                          <button className="al-btn al-minus" onClick={() => dec(id)} disabled={n === 0} aria-label={`Diminuir ${k.label} ${s.name}`} data-testid={`dec-${id}`}><Minus size={18} /></button>
-                          <span className={`al-qty${n > 0 ? " on" : ""}`} data-testid={`qty-${id}`}>{n}</span>
-                          <button className="al-btn al-plus" onClick={() => inc(id)} disabled={n >= MAX_QTY} aria-label={`Aumentar ${k.label} ${s.name}`} data-testid={`inc-${id}`}><Plus size={18} /></button>
+            <section key={s.key} className={`al-card${selected ? " has-qty" : ""}${open ? " is-open" : ""}`} style={{ "--c": s.color }} data-testid={`sector-${s.key}`}>
+              <button type="button" className="al-head-btn" onClick={() => setOpenKey(open ? null : s.key)} aria-expanded={open} data-testid={`toggle-${s.key}`}>
+                <div className="al-head-txt">
+                  <div className="al-sec-name">{s.name}</div>
+                  <div className="al-sec-desc">{s.desc}</div>
+                </div>
+                <div className="al-head-side">
+                  {selected > 0 && <span className="al-badge" data-testid={`badge-${s.key}`}>{selected} selecionado{selected > 1 ? "s" : ""}</span>}
+                  <span className="al-sec-from">Inteira <b>{BRL(s.price)}</b></span>
+                  <ChevronDown size={22} className="al-chev" />
+                </div>
+              </button>
+              {open && (
+                <div className="al-rows" data-testid={`rows-${s.key}`}>
+                  {KINDS.map((k) => {
+                    const id = `alanis-${s.key}-${k.key}`;
+                    const t = TICKETS.find((x) => x.id === id);
+                    const n = qty[id] || 0;
+                    return (
+                      <div key={id} className={`al-row${k.key === "inteira" ? " is-inteira" : ""}`} data-testid={`row-${id}`}>
+                        <div className="al-kind">{k.label}<Tag size={16} color="#ff9800" fill="#ff9800" aria-hidden style={{ flexShrink: 0 }} /></div>
+                        <div className="al-right">
+                          <div className="al-price">{BRL(t.price)}</div>
+                          <div className="al-step">
+                            <button className="al-btn al-minus" onClick={() => dec(id)} disabled={n === 0} aria-label={`Diminuir ${k.label} ${s.name}`} data-testid={`dec-${id}`}><Minus size={18} /></button>
+                            <span className={`al-qty${n > 0 ? " on" : ""}`} data-testid={`qty-${id}`}>{n}</span>
+                            <button className="al-btn al-plus" onClick={() => inc(id)} disabled={n >= MAX_QTY} aria-label={`Aumentar ${k.label} ${s.name}`} data-testid={`inc-${id}`}><Plus size={18} /></button>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
+              )}
             </section>
           );
         })}
