@@ -1892,6 +1892,7 @@ VISIT_PAGE_LABELS = {
     "/": "Página inicial",
     "/event/rio-carnaval": "Rio Carnaval 2027",
     "/event/the-town-card": "The Town Card",
+    "/event/alanis-morissette": "Alanis Morissette",
     "/riocarnaval": "Rio Carnaval 2027 (início)",
     "/rio-carnaval.html": "Rio Carnaval 2027 (início)",
     "/ingresso/arquibancadas-pares": "Arquibancadas Lado Par",
@@ -1922,6 +1923,8 @@ VISIT_PATH_CANONICAL = {
     "/rio-carnaval.html": "/event/rio-carnaval",
     "/event/the-town-card": "/event/the-town-card",
     "/the-town.html": "/event/the-town-card",
+    "/event/alanis-morissette": "/event/alanis-morissette",
+    "/alanis.html": "/event/alanis-morissette",
 }
 HOME_VISIT_ALIASES = tuple(VISIT_PATH_CANONICAL)
 HOME_VISIT_FILTER = {"path": {"$in": list(HOME_VISIT_ALIASES)}}
@@ -2953,6 +2956,12 @@ SITE_EVENTS_SEED = [
         "image": "/the-town/banner-mobile.jpg",
         "route": "/event/the-town-card", "status": "published", "order": 2,
     },
+    {
+        "slug": "alanis-morissette", "title": "ALANIS MORISSETTE",
+        "date_label": "18 de Novembro de 2027", "location": "Nubank Parque · São Paulo/SP",
+        "image": "/alanis/banner.jpg",
+        "route": "/event/alanis-morissette", "status": "published", "order": 3,
+    },
 ]
 
 
@@ -2963,6 +2972,8 @@ async def ensure_site_events():
 
 def _order_event_slug(o: dict) -> str:
     blob = f"{o.get('event_slug', '')} {o.get('event_title', '')}".lower()
+    if "alanis" in blob:
+        return "alanis-morissette"
     return "the-town-card" if "the-town" in blob or "the town" in blob else "rio-carnaval"
 
 

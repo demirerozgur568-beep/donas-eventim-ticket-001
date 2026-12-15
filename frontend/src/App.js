@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import RioCarnaval from "./pages/RioCarnaval";
 import Home from "./pages/Home";
 import TheTown from "./pages/TheTown";
+import Alanis from "./pages/Alanis";
+import AlanisIngressos from "./pages/AlanisIngressos";
 import TheTownPista from "./pages/TheTownPista";
 import TheTownPistaPremium from "./pages/TheTownPistaPremium";
 import TheTownVip from "./pages/TheTownVip";
@@ -59,6 +61,8 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/event/rio-carnaval" element={<RioCarnaval />} />
               <Route path="/event/the-town-card" element={<TheTown />} />
+              <Route path="/event/alanis-morissette" element={<Alanis />} />
+              <Route path="/event/alanis-morissette/ingressos" element={<AlanisIngressos />} />
               <Route path="/event/the-town-card/pista" element={<TheTownPista />} />
               <Route path="/event/the-town-card/pista-premium" element={<TheTownPistaPremium />} />
               <Route path="/event/the-town-card/vip" element={<TheTownVip />} />

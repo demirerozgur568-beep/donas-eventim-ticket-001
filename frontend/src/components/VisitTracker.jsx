@@ -18,7 +18,7 @@ function stableId(key, storage) {
 }
 
 /** Logs accesses to the home ("/") and the event pages; funnel pages are not tracked. */
-const TRACKED = ["/", "/event/rio-carnaval", "/event/the-town-card"];
+const TRACKED = ["/", "/event/rio-carnaval", "/event/the-town-card", "/event/alanis-morissette"];
 let lastLogged = null;
 
 export default function VisitTracker() {
