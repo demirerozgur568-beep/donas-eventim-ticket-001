@@ -120,6 +120,14 @@ export default function AlanisIngressos() {
     return SECTORS.some((x) => x.key === k) ? k : null;
   });
 
+  // When a sector arrives pre-opened via ?setor=, scroll it into view so it
+  // isn't left below the fold with no visible change.
+  useEffect(() => {
+    if (!openKey) return;
+    const el = document.querySelector(`[data-testid="toggle-${openKey}"]`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, []);
+
   const [qty, setQty] = useState(() => {
     const existing = {};
     let treatAsSpent = false;

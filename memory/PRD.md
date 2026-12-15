@@ -340,4 +340,11 @@ Trazer o projeto do GitHub (`marcelocadima05-stack/donas-rock`) e manter o funil
 - Cards de setor em alanis.html (`.alx-card`) reduzidos (padding/fonte/gap menores) a pedido do usuário.
 - Preços INTEIRA/MEIA-ENTRADA alinhados com `min-width:112px` em `.alx-price` para ficarem simétricos nos 6 cards.
 - Botão duplicado "Ver ingressos" (âncora para a seção de ingressos) removido do cabeçalho — restou só o CTA principal "Comprar ingressos".
+
+## Cards de setor sem seleção + navegação direta (15/Dez)
+- Removida a UI de "selecionar card" (check/destaque) em alanis.html; grid agora é 3 colunas (2 em tablet ≤900px, 1 em mobile ≤760px).
+- Clicar em qualquer card de setor ou no botão "Comprar ingressos" navega direto para `/event/alanis-morissette/ingressos` (com `?setor=<key>` quando aplicável) — sem exigir seleção prévia.
+- `AlanisIngressos.jsx`: adicionado scroll automático até o setor pré-aberto quando chega via `?setor=`.
+- Testado via testing_agent: 100% frontend (`/app/test_reports/iteration_5.json`) — confirmado clique real navega corretamente nos 6 setores + botão, em desktop/tablet/mobile, sem erros JS.
+
 - Espaçamento inferior de `.alx-box` aumentado (10px -> 48px) para não cortar a seção "Mapa" na borda.

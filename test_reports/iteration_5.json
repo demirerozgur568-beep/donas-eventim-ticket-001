@@ -1,0 +1,21 @@
+{
+  "summary": "Frontend-only test of the Alanis sector cards in /event/alanis-morissette (alanis.html iframe). Confirmed with Playwright frame_locator clicks inside the iframe: clicking any card sends the TOP window straight to /event/alanis-morissette/ingressos?setor=<key>, and the 'Comprar ingressos' button sends it to /ingressos with no query param. Grid has 3/2/1 columns at 1920/800/390px. No check icons, inputs or SVGs inside the cards. No app JS errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/event/alanis-morissette/ingressos?setor=<key>", "issues": ["The chosen sector's accordion opens (aria-expanded=true), but the page does not scroll to it. For lower sectors like Pista or Cadeira Superior, the open accordion is below the fold. On mobile 390x844, toggle-cadeira-superior sits at top=1137px, so the user sees no visible change. Optional: call scrollIntoView on the open sector when it mounts."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": ["Optional UX: scroll the sector pre-opened by ?setor= into view on AlanisIngressos mount"],
+  "critical_code_review_comments": ["alanis.html go() uses window.top.location.href with a try/catch fallback, which works (same-origin). Card data-key values match the SECTORS keys in AlanisIngressos.jsx. The leftover hint text 'Toque em um setor para ver os ingressos' still fits the new behaviour."],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "To click inside the Alanis iframe, use page.frame_locator('[data-testid=\"alanis-iframe\"]').locator('[data-testid=\"alanis-sector-<key>\"]'). Navigation happens on the top window, so wait with page.wait_for_url('**setor=<key>'). The destination page uses data-testid toggle-<key> (with aria-expanded) and rows-<key>. The only console errors are Cloudflare beacon/challenge scripts blocked by the iframe's CSP. They come from the preview environment and are not app bugs.",
+  "rca of the issue": "E1's earlier report of a blank screen or no navigation was a limitation of its screenshot tool, not an app bug. Real clicks inside the iframe navigate correctly every time (6/6 cards plus the buy button, on desktop and mobile)."
+}
