@@ -11,7 +11,7 @@ const DAY = "18/11/2027 · 20:30";
 const MAX_QTY = 6;
 
 const SECTORS = [
-  { key: "pista-premium", name: "Pista Premium Itaú Personnalité", price: 1294, color: "#1f8a70", desc: "Pista com vista privilegiada, ao lado do palco." },
+  { key: "pista-premium", name: "Pista Premium", price: 1294, color: "#1f8a70", desc: "Pista com vista privilegiada, ao lado do palco." },
   { key: "hot-seat-leste", name: "Hot Seat Leste", price: 1294, color: "#7a4a12", desc: "Área elevada, lado leste do gramado." },
   { key: "hot-seat-oeste", name: "Hot Seat Oeste", price: 1294, color: "#7a4a12", desc: "Área elevada, lado oeste do gramado." },
   { key: "cadeira-inferior", name: "Cadeira Inferior", price: 904, color: "#ef6c2f", desc: "Arquibancada inferior, assento numerado." },
@@ -26,7 +26,6 @@ const KINDS = [
   { key: "meia-aposentado", label: "Meia Aposentado", factor: 0.5 },
   { key: "meia-professor", label: "Meia Professor", factor: 0.5 },
   { key: "meia-jovem", label: "Meia Jovem Baixa Renda", factor: 0.5 },
-  { key: "social", label: "Ingresso Social", factor: 0.8 },
   { key: "inteira", label: "Inteira", factor: 1 },
 ];
 
@@ -198,7 +197,7 @@ export default function AlanisIngressos() {
         </div>
 
         <h2 className="al-h2">Escolha seus ingressos</h2>
-        <p className="al-sub">Valores já incluem taxas. Até {MAX_QTY} ingressos de cada tipo por compra.</p>
+        <p className="al-sub">Valores já incluem taxas. Até 6 ingressos por CPF (máximo de 2 meias-entradas).</p>
 
         {SECTORS.map((s) => {
           const selected = TICKETS.filter((t) => t.sector === s.name).reduce((n, t) => n + (qty[t.id] || 0), 0);
@@ -248,7 +247,7 @@ export default function AlanisIngressos() {
             <h3>Informações importantes</h3>
             <p><strong>Pré-venda Itaú Private e Personnalité:</strong> 14/12 às 10h no site (apenas online). <strong>Pré-venda Clientes Itaú:</strong> 15/12 às 10h no site (apenas online). <strong>Venda Geral:</strong> 16/12 às 10h no site e às 11h na bilheteria.</p>
             <p>Seu QR code estará disponível apenas 24 horas antes do evento. Não será possível entrar utilizando ingressos impressos ou capturas de tela.</p>
-            <p>Meia-entrada e Ingresso Social: é obrigatório apresentar documento comprobatório na entrada do evento.</p>
+            <p>Meia-entrada: é obrigatório apresentar documento comprobatório na entrada do evento.</p>
           </div>
         </section>
       </div>
