@@ -1,0 +1,23 @@
+{
+  "summary": "Frontend-only retest of the /pagamento-final 'Confirme a reserva' navigation bug after the window.parent===window fix in pagamento-final.html. Tested both the normal iframe flow (/pagamento-final) and the VPS top-level flow (direct /pagamento-final.html). Both navigate to /pagamento-cartao within ~1s, show Total R$ 8.080,00, and create a backend order. Verified order creation via GET /api/orders with X-Guest-Id and cleaned up the TEST_ order via DELETE /api/admin/orders/{id} (admin donas).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Fix is correct: go() checks window.parent===window and uses window.location.href='/pagamento-cartao' for top-level (VPS) case; postMessage path + 2.5s window.top fallback retained for iframe case.",
+    "No overlay-stuck behavior observed in either scenario; order persisted with status pending and billing data intact."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "test_credentials": "admin donas / Seinao10@@ (POST /api/admin/login)",
+  "seed_data_creation": "Created one TEST_ guest order (customer TEST_Ana Silva, delivered@resend.dev); deleted it after verification via DELETE /api/admin/orders/{id}.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Both iframe and top-level (VPS-simulated /pagamento-final.html) paths of the Confirme a reserva button navigate to /pagamento-cartao correctly. Bug is fixed. Use [data-testid=pagamento-final-iframe] frame_locator for iframe flow and #confirmCheckout for top-level. Set localStorage dr_cart + dr_personal before loading.",
+  "rca of the issue": "On VPS, nginx served /pagamento-final directly as the static pagamento-final.html at top level (no React parent), so window.parent===window and the 'dr-navigate' postMessage was sent to itself, causing the processing overlay to hang. Fix in go(): if window.parent===window, use window.location.href='/pagamento-cartao'; otherwise postMessage with a 2.5s window.top fallback. Verified both paths navigate successfully."
+}
