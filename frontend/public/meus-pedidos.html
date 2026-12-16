@@ -567,8 +567,8 @@ body, #Event { background:#f3f5fa !important; }
       return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
     } catch(e){ return ''; }
   }
-  var STATUS_LABEL = { pending: 'Pendente', paid: 'Pago', expired: 'Expirado' };
-  var STATUS_CLASS = { pending: 'dr-st-pending', paid: 'dr-st-paid', expired: 'dr-st-expired' };
+  var STATUS_LABEL = { pending: 'Pendente', paid: 'Pago' };
+  var STATUS_CLASS = { pending: 'dr-st-pending', paid: 'dr-st-paid' };
 
   function goToPayment(order){
     try {
@@ -599,7 +599,7 @@ body, #Event { background:#f3f5fa !important; }
   }
 
   function buildCard(order){
-    var status = order.status || 'pending';
+    var status = (order.status === 'paid') ? 'paid' : 'pending';
     var label = STATUS_LABEL[status] || status;
     var cls = STATUS_CLASS[status] || '';
     var ctaHTML = '';
