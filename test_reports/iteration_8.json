@@ -1,0 +1,18 @@
+{
+  "summary": "Retested the Eventim legal-name/CNPJ fix. Backend: I created an order (g_qa9, delivered@resend.dev). Its tickets-view HTML has 'EVENTIM BRASIL SAO PAULO SISTEMAS E SERVICOS DE INGRESSOS LTDA' and '23.945.623/0001-32' under both 'Responsável pela venda' and 'Informações do produtor', and has no 'Planeta', '11.942.138' or '42.789.521'. The ticket email route POST /api/admin/orders/{id}/send-tickets returned 200 with ok=true and a non-empty email_id. Without login it returns 401/403. Extra to/html/subject fields in the body were ignored (recipient stayed the order's email). A grep of backend/*.py, frontend/public and frontend/src found no old strings left. Frontend: the footers of /checkout, /pix and /meus-pedidos (static html inside an iframe) show the new name and CNPJ and not 42.789.521. The home page (/) has no footer with a CNPJ, so there is nothing to check there. Cleanup: my test order and the main agent's order 1685f186-6bc4-4ddd-bbdc-d35891594584 were deleted (DELETE returned 200, then GET returned 404).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [{"screen": "Home (/)", "issues": ["The home page has no legal footer, so the CNPJ does not appear there. frontend/src/components/Footer.jsx (already updated) is not imported or rendered anywhere, so it is dead code."]}]
+  },
+  "test_report_links": ["/app/backend/tests/test_eventim_cnpj_ticket.py", "/app/test_reports/pytest/pytest_iter8.xml"],
+  "action_items": ["Optional: if the user expects the CNPJ on the home page, render Footer.jsx in Home. Otherwise delete the unused Footer.jsx."],
+  "critical_code_review_comments": ["The send-tickets route also marks the order as paid. This is by design but worth knowing when testing."],
+  "updated_files": ["/app/backend/tests/test_eventim_cnpj_ticket.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "One TEST_ order was created and then deleted by its id. The main agent's order 1685f186 was also deleted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Ticket email route: POST /api/admin/orders/{id}/send-tickets (admin donas/Seinao10@@). There is no schedule-ticket-email route. The legal-name constants are in email_service.py lines 612-615."
+}
