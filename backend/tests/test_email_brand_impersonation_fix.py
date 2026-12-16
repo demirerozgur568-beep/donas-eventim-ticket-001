@@ -152,7 +152,7 @@ class TestTemplates:
 
     def test_seller_and_brand(self, es):
         html = self._render_all(es, _order_payload())["tickets"][1]
-        assert "DONAS ROCK INGRESSOS LTDA" in html
+        assert "EVENTIM BRASIL SAO PAULO SISTEMAS E SERVICOS DE INGRESSOS LTDA" in html
         assert "Donas Rock Ingressos" in html
         assert es._from_name() == "Donas Rock Ingressos"
 

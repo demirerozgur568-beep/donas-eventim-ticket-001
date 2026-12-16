@@ -97,7 +97,7 @@ export default function Footer() {
               </button>
               <span>© {new Date().getFullYear()} Eventim.</span>
             </div>
-            <div>EVENTIM BRASIL LTDA - CNPJ 42.789.521/0001-10</div>
+            <div>EVENTIM BRASIL SAO PAULO SISTEMAS E SERVICOS DE INGRESSOS LTDA - CNPJ 23.945.623/0001-32</div>
             <div className="mt-3">
               R. Bacaetava, nº 401, 7º andar, Vila Gertrudes, São Paulo/SP, CEP 04705-010
             </div>
