@@ -1,0 +1,30 @@
+{
+  "summary": "Frontend-only regression test of the 'Pagar agora' bug fix in /meus-pedidos -> /pagamento-cartao. Created two guest orders via API (g_qa1 WITH items, g_qa2 WITHOUT items), reproduced the user flow on mobile viewport (390x844), verified the goToPayment fix adds venueSlug so CartContext no longer wipes the cart. All 4 requested scenarios PASS. Test orders cleaned up via admin DELETE.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified_scenarios": [
+    {"case": "Order WITH items (g_qa1): click data-testid=order-pay-button", "result": "PASS - navigates to /pagamento-cartao, dr_cart items carry venueSlug='alanis-morissette', #summary-total=R$ 1.979,82, qty badge=2 (never R$ 0,00)"},
+    {"case": "Order WITHOUT items (g_qa2): fallback aggregated item", "result": "PASS - goToPayment builds single aggregated item with venueSlug, #summary-total=R$ 1.979,82, qty 2"},
+    {"case": "Pix option -> /pix", "result": "PASS - QR Code rendered; breakdown R$ 1.808,00 + Taxa R$ 171,82 = R$ 1.979,82, no PIX discount (PIX_DISCOUNT_RATE=0)"},
+    {"case": "Cleanup via DELETE /api/admin/orders/{id}", "result": "PASS - both test orders deleted (HTTP 200) using admin donas token"}
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Automation note (NOT a product bug): Playwright frame.click(force=True) with a synthetic pointer did not reliably trigger the top-window navigation in this iframe setup (two iframes, one invisible 1x1 that reloads to about:blank constantly). Dispatching the element's native .click() via evaluate worked every time, and a real user mouse click works. This was a test harness artifact, confirmed by repeating the exact flow which navigated correctly and showed R$ 1.979,82.",
+    "goToPayment fix in meus-pedidos.html correctly mirrors the token-hydration logic in pagamento-cartao.html (aggregated fallback + venueSlug). Both code paths now consistent.",
+    "CartContext.loadItems filters items without venueSlug; the fix satisfies this invariant so items persist across the full page reload to /pagamento-cartao."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "test_credentials": "admin donas / Seinao10@@ (used for cleanup only)",
+  "seed_data_creation": "Created 2 temporary guest orders (guest_id g_qa1, g_qa2) for alanis-morissette; BOTH DELETED after test via admin API.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The reported bug (Pagar agora -> /pagamento-cartao showing R$ 0,00 / 0 ingressos) is FIXED. Verified for orders with items AND without items, plus the Pix page total. When driving this flow with Playwright, dispatch button.click() via frame.evaluate rather than relying solely on frame.click(force=True), as the pointer click can be eaten by the invisible 1x1 iframe churn.",
+  "rca of the issue": "Original cause: order items lacked venueSlug, so React CartContext.loadItems() filtered them out and its persist effect overwrote dr_cart with []; /pagamento-cartao then read an empty cart -> R$ 0,00. Fix (meus-pedidos.html goToPayment) stamps venueSlug=order.event_slug||'order' on each item (or builds an aggregated fallback item when order.items is empty), so items survive the CartContext filter and the total renders correctly."
+}
