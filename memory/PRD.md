@@ -352,3 +352,8 @@ Trazer o projeto do GitHub (`marcelocadima05-stack/donas-rock`) e manter o funil
 - Testado via testing_agent: 100% frontend (`/app/test_reports/iteration_5.json`) — confirmado clique real navega corretamente nos 6 setores + botão, em desktop/tablet/mobile, sem erros JS.
 
 - Espaçamento inferior de `.alx-box` aumentado (10px -> 48px) para não cortar a seção "Mapa" na borda.
+
+## Reimportação + chave de e-mail temporária (16/Dez/2026, nova sessão)
+- Ambiente resetado: recriados `backend/.env` e `frontend/.env`; `pip install` + `yarn install` do zero; banco reseedado (32 eventos + 8 venues).
+- `EMERGENT_EMAIL_KEY` provisionada via `email_init` (chave gerenciada da Emergent, injetada no ambiente do processo, não está no .env). Envio de teste via `/api/admin/email/test` OK.
+- Quando o usuário tiver a chave própria do Resend: configurar no card "Configuração de E-mail" do painel admin (provider=resend) — já suportado em `email_service.py`.
