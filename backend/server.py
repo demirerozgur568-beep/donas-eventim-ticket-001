@@ -3447,7 +3447,7 @@ logger = logging.getLogger(__name__)
 
 async def seed_admin():
     await db.users.create_index("email", unique=True)
-    admin_email = os.environ.get("ADMIN_EMAIL", "admin@ticketmaster.com.br").lower()
+    admin_email = os.environ.get("ADMIN_EMAIL", "admin@eventim.com.br").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "admin123")
     existing = await db.users.find_one({"email": admin_email})
     if not existing:
