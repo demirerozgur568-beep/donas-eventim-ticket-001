@@ -357,3 +357,7 @@ Trazer o projeto do GitHub (`marcelocadima05-stack/donas-rock`) e manter o funil
 - Ambiente resetado: recriados `backend/.env` e `frontend/.env`; `pip install` + `yarn install` do zero; banco reseedado (32 eventos + 8 venues).
 - `EMERGENT_EMAIL_KEY` provisionada via `email_init` (chave gerenciada da Emergent, injetada no ambiente do processo, não está no .env). Envio de teste via `/api/admin/email/test` OK.
 - Quando o usuário tiver a chave própria do Resend: configurar no card "Configuração de E-mail" do painel admin (provider=resend) — já suportado em `email_service.py`.
+
+## Auto-lembrete 20 min (16/Dez/2026)
+- Existe: timer em memória (20min+3s após criar pedido) + cron `.emergent/crons.yml` (*/15) → `POST /api/cron/auto-reminder`; toggle no painel (Config de E-mail, `auto_reminder_enabled`, padrão ligado). Regras: pedido pending, sem PIX gerado/copiado, com e-mail, 20min–2h de idade, 1 lembrete por pedido.
+- Faltava `WEBHOOK_CRON_SECRET` no backend/.env (cron dava 401). Adicionado; testado: pedido de 25min recebeu o lembrete (202 do provedor).
