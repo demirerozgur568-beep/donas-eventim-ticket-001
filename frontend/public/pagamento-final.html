@@ -541,8 +541,10 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
         var go = function(){
           var wait = Math.max(0, 900 - (Date.now() - started));
           setTimeout(function(){
+            if (window.parent === window) { window.location.href = '/pagamento-cartao'; return; }
             try { window.parent.postMessage({ type: 'dr-navigate', to: '/pagamento-cartao' }, '*'); }
             catch(err){ window.top.location.href = '/pagamento-cartao'; }
+            setTimeout(function(){ try { if (window.location.pathname.indexOf('pagamento-final') > -1) window.top.location.href = '/pagamento-cartao'; } catch(err){} }, 2500);
           }, wait);
         };
         var pending = null;
