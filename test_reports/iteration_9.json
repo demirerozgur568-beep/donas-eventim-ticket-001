@@ -1,0 +1,17 @@
+{
+  "summary": "Verified Meus Pedidos 'no Expirado' fix. Backend GET /api/orders still returns status 'expired' for a pending order with expires_at forced 1h in the past (Mongo donas_rock.orders), and admin list also shows 'expired' (unchanged). In the UI at mobile 390x844 (iframe meus-pedidos-iframe, guest g_qa20), that order shows as PENDENTE, its class is 'dr-order-card dr-order-clickable' (no dr-order-dimmed), 'Expirado' appears nowhere on the page, and order-pay-button is visible and clickable. Clicking it goes to /pagamento-cartao with Total R$ 1.548,00, and choosing Pix goes to /pix with a QR code and Copia e Cola. A second order paid via POST /api/orders/{id}/pay?method=pix shows as PAGO with the Imprimir ingressos button. Both test orders were deleted via DELETE /api/admin/orders/{id} (200), and GET /api/orders for g_qa20 now returns [].",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_meus_pedidos_no_expired.py", "/app/test_reports/pytest/meus_pedidos.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "buildCard maps every non-'paid' status (including 'cancelled' if it ever exists) to pending. This matches the request, but cancelled orders would also show 'Pagar agora'.",
+    "The '(status === \"expired\" ? dr-order-dimmed)' check in buildCard is now dead code and can be removed."
+  ],
+  "updated_files": ["/app/backend/tests/test_meus_pedidos_no_expired.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "2 TEST orders for guest g_qa20 were created and deleted afterwards.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "test_meus_pedidos_no_expired.py creates the orders and writes their ids to /tmp/qa20_ids.json. It does not clean up itself: delete the orders via the admin endpoint afterwards. On /pagamento-cartao the 'A reserva expira em' timer restarts for the expired order, which is the expected behavior."
+}

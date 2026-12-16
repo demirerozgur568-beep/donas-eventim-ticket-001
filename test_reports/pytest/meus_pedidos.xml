@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.720" timestamp="2026-12-16T03:25:06.084854+00:00" hostname="agent-env-284506a1-9156-450f-9842-57e8fa43c1e4"><testcase classname="tests.test_meus_pedidos_no_expired" name="test_setup_orders" time="0.982" /></testsuite></testsuites>
