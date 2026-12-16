@@ -607,11 +607,22 @@ body, #Event { background:#f3f5fa !important; }
       localStorage.setItem('dr_order_backend_id', order.id);
       if (order.reservation_token) localStorage.setItem('dr_reservation_token', order.reservation_token);
       if (order.billing) localStorage.setItem('dr_personal', JSON.stringify(order.billing));
-      localStorage.setItem('dr_cart', JSON.stringify({items: order.items || [], savedAt: Date.now()}));
+      var slug = order.event_slug || 'order';
+      var items = (Array.isArray(order.items) && order.items.length) ? order.items.map(function(it){
+        var c = Object.assign({}, it); c.venueSlug = it.venueSlug || slug; c.eventTitle = order.event_title || ''; return c;
+      }) : [{
+        day: order.session_label || 'Reserva',
+        sector: (order.sector_name || '').split(' - ')[0] || '',
+        ticket: (order.sector_name || '').split(' - ').slice(1).join(' - ') || order.sector_name || '',
+        unit: order.qty > 0 ? (order.subtotal / order.qty) : order.subtotal,
+        fee: order.qty > 0 ? ((order.service_fee || 0) / order.qty) : (order.service_fee || 0),
+        qty: order.qty || 1, eventTitle: order.event_title || '', venueSlug: slug
+      }];
+      localStorage.setItem('dr_cart', JSON.stringify({items: items, savedAt: Date.now()}));
       localStorage.setItem('dr_insurance', JSON.stringify({selected: !!order.with_insurance, value: order.insurance_amount || 0}));
       localStorage.removeItem('dr_payment_method');
     } catch(e){}
-    window.location.href = 'pagamento-cartao.html';
+    try { window.top.location.href = '/pagamento-cartao'; } catch(e){ window.location.href = 'pagamento-cartao.html'; }
   }
   function goToTickets(order){
     if (!order.reservation_token) return;
