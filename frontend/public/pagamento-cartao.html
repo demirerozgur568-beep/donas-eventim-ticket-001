@@ -166,7 +166,7 @@ html, body {
 </style><link rel=stylesheet href="/mobile-fixes.css?v=20261208m">
 <link rel=stylesheet href="/funil-footer.css?v=1">
 <link rel=stylesheet href="/pagamento-cartao-ui.css?v=3">
-<style id=dr-order-top-only-timer>.order-top{justify-content:flex-end!important;min-height:0!important;height:auto!important;padding:10px 16px!important}</style><style id="dr-summary-big">
+<style id=dr-order-top-only-timer>.order-top{justify-content:flex-end!important;min-height:0!important;height:auto!important;padding:10px 16px!important;background:var(--header-bg,#202867)!important;color:#fff!important}</style><style id="dr-summary-big">
 @media (min-width:861px){
 .checkout-process{display:flex!important;align-items:flex-start!important;gap:0!important}
 .checkout-actions{min-width:0!important;flex:1 1 56%!important;width:auto!important}
@@ -522,13 +522,13 @@ facebook" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAcCAYAAAC+lOV
     }
     // 10% PIX discount, applied on top of the tickets subtotal and already
     // reflected in the resumo total shown on this screen.
-    var PIX_DISCOUNT_RATE = 0.10;
+    var PIX_DISCOUNT_RATE = 0;
     var discountBox = document.getElementById('discount');
     var drDiscBase=0, drHasSandy=false;
     try { var _c=JSON.parse(localStorage.getItem('dr_cart')||'null'); ((_c&&_c.items)||[]).forEach(function(it){ var sub=(it.unit||0)*(it.qty||0); if((/^camarote-(arquibancadas-pares|arquibancadas-impares|cadeiras-individuais|frisas)$/.test(it.venueSlug||'')||/the-town/.test(it.venueSlug||''))){ drHasSandy=true; } else { drDiscBase+=sub; } }); } catch(e){}
     var discount = drDiscBase > 0 ? Math.round(drDiscBase * PIX_DISCOUNT_RATE * 100) / 100 : 0;
     var _badge=document.querySelector('[data-testid="pix-discount-badge"]');
-    if(_badge){ if(drDiscBase<=0){ _badge.style.display='none'; } else if(drHasSandy){ _badge.innerHTML='<i class="fas fa-tag"></i> 10% OFF nos camarotes pagando com PIX'; } }
+    if(_badge){ if(drDiscBase<=0||PIX_DISCOUNT_RATE<=0){ _badge.style.display='none'; } else if(drHasSandy){ _badge.innerHTML='<i class="fas fa-tag"></i> 10% OFF nos camarotes pagando com PIX'; } }
     if (discount > 0) {
       grand -= discount;
       if (discountBox) {
